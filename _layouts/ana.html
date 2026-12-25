@@ -3,6 +3,12 @@
 {%- assign s = sy[page.sayfa] -%}
 {%- if page.hizmet -%}{%- assign h = site.data.hizmetler | where: 'id', page.hizmet | first -%}{%- endif -%}
 {%- assign baslik = h.ad | default: s.baslik | default: page.title -%}
+{%- assign ab = h.arama_baslik | default: s.arama_baslik -%}{%- if page.url == '/' -%}{%- assign ab = g.arama_baslik -%}{%- endif -%}
+{%- if ab and ab != '' -%}{%- if page.url == '/' -%}{%- assign tam = g.firma | append: ' | ' | append: ab -%}{%- else -%}{%- assign tam = ab | append: ' | ' | append: g.firma -%}{%- endif -%}
+{%- elsif page.url == '/' -%}{%- assign tam = g.firma | append: ': ' | append: site.data.anasayfa.baslik -%}
+{%- elsif baslik == g.firma -%}{%- assign tam = s.menu | append: ' | ' | append: g.firma -%}
+{%- else -%}{%- assign tam = baslik | append: ' | ' | append: g.firma -%}{%- endif -%}
+{%- assign tanim = h.arama_aciklama | default: s.arama_aciklama | default: h.metin | default: g.aciklama -%}
 {%- assign tl = g.telefonlar[0] | remove: ' ' | remove_first: '0' | prepend: '+90' -%}
 {%- assign wa = g.whatsapp | remove: ' ' | remove_first: '0' | prepend: '90' -%}
 {%- assign menu1 = 'kurumsal,hizmetler,projeler,referanslar,iletisim' | split: ',' -%}{%- assign menu2 = 'kurumsal,projeler,referanslar,iletisim' | split: ',' -%}
@@ -11,13 +17,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.url == '/' %}{{ g.firma | escape }}{% if site.data.anasayfa.baslik != '' %}: {{ site.data.anasayfa.baslik | escape }}{% endif %}{% elsif baslik == g.firma %}{{ s.menu | escape }} | {{ g.firma | escape }}{% else %}{{ baslik | escape }} | {{ g.firma | escape }}{% endif %}</title>
-<meta name="description" content="{{ h.metin | default: g.aciklama | escape }}">
-<meta name="theme-color" content="{{ g.renk_koyu | escape }}">
+<title>{{ tam | escape }}</title>
+<meta name="description" content="{{ tanim | escape }}">
+{% if g.google_dogrulama and g.google_dogrulama != '' and page.url == '/' %}<meta name="google-site-verification" content="{{ g.google_dogrulama | escape }}">
+{% endif %}<meta name="theme-color" content="{{ g.renk_koyu | escape }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="{{ baslik | default: g.firma | escape }}">
-<meta property="og:description" content="{{ h.kisa | default: g.aciklama | escape }}">
+<meta property="og:site_name" content="{{ g.firma | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ tam | escape }}">
+<meta property="og:description" content="{{ tanim | escape }}">
 <meta property="og:image" content="{{ '/img/paylasim.jpg' | absolute_url }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ kok }}img/keskiner-isaret.svg">
@@ -26,7 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{{ kok }}assets/site.css?v={{ site.time | date: '%s' }}">
 <style>:root{--or2:{{ g.renk_ana | escape }};--or:{{ g.renk_acik | escape }};--char:{{ g.renk_koyu | escape }}}</style>
-{% if page.url == '/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ g.unvan | jsonify }},"alternateName":{{ g.firma | jsonify }},"telephone":{{ g.telefonlar | jsonify }},"email":{{ g.eposta | jsonify }},"address":{{ g.adres | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}</script>{% endif %}
+{% unless page.sayfa == 'yok' %}{% include tanim.html %}{% endunless %}
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>

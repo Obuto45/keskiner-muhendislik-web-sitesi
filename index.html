@@ -29,3 +29,4 @@ sayfa: anasayfa
 {% if a.referans_goster %}<section class="band refs"><div class="in gel"><h2>{{ a.referans_baslik | escape }}</h2></div>
  <div class="kay"><ul>{% for r in site.data.referanslar %}<li><img src="{{ kok }}{{ r.foto | escape }}" alt="{{ r.ad | escape }}" loading="lazy"></li>{% endfor %}</ul><ul aria-hidden="true">{% for r in site.data.referanslar %}<li><img src="{{ kok }}{{ r.foto | escape }}" alt="" loading="lazy"></li>{% endfor %}</ul></div>
 </section>{% endif %}
+{% if a.sorular_goster and a.sorular.size > 0 %}<section class="acik band"><div class="in bilgi sss"><h2 class="gel">{{ a.sorular_baslik | escape }}</h2><div class="gel">{% include sorular.html l=a.sorular %}</div></div></section>{% endif %}

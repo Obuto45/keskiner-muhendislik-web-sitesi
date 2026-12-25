@@ -1,0 +1,1 @@
+{% for q in include.l %}<details class="soru"><summary><h3>{{ q.soru | escape }}</h3></summary><p>{{ q.cevap | escape | newline_to_br }}</p></details>{% endfor %}

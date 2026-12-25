@@ -12,4 +12,9 @@ layout: ana
  <h2 class="gel">İmalat örnekleri</h2>
  <div class="kart-izgara" data-galeri>{% for u in h.urunler %}{% include kart.html x=u %}{% endfor %}</div>
 </div></section>{% endif %}
+{% assign dv = false %}{% if h.detay and h.detay != '' %}{% assign dv = true %}{% endif %}{% assign sv = false %}{% if h.sorular.size > 0 %}{% assign sv = true %}{% endif %}
+{% if dv or sv %}<section class="in band bilgi{% unless dv and sv %} tek{% endunless %}">
+ {% if dv %}<div class="gel">{% if h.detay_baslik and h.detay_baslik != '' %}<h2>{{ h.detay_baslik | escape }}</h2>{% endif %}{% assign ps = h.detay | escape | newline_to_br | strip_newlines | split: '<br /><br />' %}{% for p in ps %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
+ {% if sv %}<div class="gel"><h2>Sık sorulanlar</h2>{% include sorular.html l=h.sorular %}</div>{% endif %}
+</section>{% endif %}
 <section class="in band diger"><h2>Diğer hizmetler</h2><ul>{% for x in site.data.hizmetler %}{% unless x.id == h.id %}<li><a href="{{ kok }}hizmetler/{{ x.id }}/">{{ x.ad | escape }}</a></li>{% endunless %}{% endfor %}</ul></section>

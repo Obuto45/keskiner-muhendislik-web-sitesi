@@ -46,6 +46,24 @@
         "foto": "img/cekmece-serigrafi.webp",
         "cizim": false
       }
+    ],
+    "arama_baslik": "Vakum ve Poliüretan Kalıp İmalatı, Manisa",
+    "arama_aciklama": "Buzdolabı, soğutucu ve beyaz eşya için vakum (termoform), poliüretan ve serigrafi kalıbı imalatı. Manisa’daki atölyemizden örnek işler ve teklif.",
+    "detay_baslik": "Hangi kalıp ne işe yarar?",
+    "detay": "Vakum kalıbı, diğer adıyla termoform kalıbı, ısıtılan plastik levhaya vakumla şekil verir. Buzdolabı ve içecek dolaplarının raf izlerini taşıyan beyaz iç gövdesi bu kalıpla çıkar.\n\nPoliüretan kalıbı, dolabın sac ve plastik parçaları birleştirildikten sonra araya yalıtım köpüğü basılırken gövdeyi tutar. Köpük genleşirken oluşan basınç altında dolabın şişmesini önler.\n\nSerigrafi kalıbı, parçanın üzerine logo, yazı ve gösterge basılırken kullanılır. Çamaşır makinesi çekmecesi için yaptığımız kalıp buna örnek.",
+    "sorular": [
+      {
+        "soru": "Vakum kalıbı ile termoform kalıbı aynı şey mi?",
+        "cevap": "Sektörde çoğu zaman aynı kalıp için kullanılır. Vakumla şekillendirme, termoform yönteminin en yaygın türüdür."
+      },
+      {
+        "soru": "Hangi ürünler için kalıp yaptınız?",
+        "cevap": "Buzdolabı ve soğutucu gövdeleri, Red Bull içecek dolabının iç plastiği ve poliüretan gövdesi, çamaşır makinesi çekmecesi kalıp işlerimiz arasında."
+      },
+      {
+        "soru": "Kalıp teklifi için ne gerekir?",
+        "cevap": "Parçanın teknik resmi, fotoğrafı ya da kısa bir açıklama yeterli. Ölçü ve adet bilgisi teklifi hızlandırır."
+      }
     ]
   },
   {
@@ -85,6 +103,24 @@
         "ad": "Bantlı konveyör",
         "foto": "img/bantli-konveyor.webp",
         "cizim": true
+      }
+    ],
+    "arama_baslik": "Konveyör İmalatı ve Revizyonu, Manisa",
+    "arama_aciklama": "Rulolu ve bantlı konveyör imalatı, bant revizyonu, konveyör rulosu ve hat yenileme. Manisa’daki atölyemizden imalat, tesisinizde bakım ve müdahale.",
+    "detay_baslik": "Yeni hat mı, revizyon mu?",
+    "detay": "Rulolu konveyör koli, kasa ve palet gibi tabanı düz yükler için uygundur. Bantlı konveyör küçük, dökme ya da düzensiz şekilli ürünlerde tercih edilir. Ürünün ölçüsü, ağırlığı ve hattın hızı hangisinin seçileceğini belirler.\n\nÇalışan bir hattı her zaman baştan yapmak gerekmez. Yıpranan bandın ve ruloların yenilenmesi ya da hatta yeni bir bölüm eklenmesi yeterli olabilir. Konveyör rulosunu da kendimiz imal ediyoruz.\n\nÖzellikle son yıllarda gıda ve içecek tesislerinde konveyör ve bant revizyonu konusunda ciddi bir altyapı oluşturduk.",
+    "sorular": [
+      {
+        "soru": "Mevcut konveyörümüzü yenileyebilir misiniz?",
+        "cevap": "Evet. Konveyör bakımı, bant revizyonu, rulo imalatı ve hat yenileme yapıyoruz."
+      },
+      {
+        "soru": "Konveyör fiyatı neye göre değişir?",
+        "cevap": "Hattın uzunluğu ve genişliği, taşınacak yükün ağırlığı, rulolu ya da bantlı olması, malzemesi ve tahrik sistemi fiyatı belirler. Bu bilgileri yazarsanız teklifi daha hızlı hazırlarız."
+      },
+      {
+        "soru": "Konveyör arızasında tesise geliyor musunuz?",
+        "cevap": "Evet, bakım ve onarımı hattınızın başında yapıyoruz."
       }
     ]
   },
@@ -181,6 +217,24 @@
         "foto": "img/pnomatik-cene.webp",
         "cizim": true
       }
+    ],
+    "arama_baslik": "Dolum Hattı Yedek Parça ve Format Takımı",
+    "arama_aciklama": "Dolum hatları için yıldız format takımı, helezon, dolum çubuğu, dolum çatalı ve şişe aparatı imalatı. Motor bakımı, konveyör revizyonu, yerinde müdahale.",
+    "detay_baslik": "Format takımı ve aşınan parçalar",
+    "detay": "Dolum hattında şişenin ölçüsü değişince yıldızların ve helezonların da değişmesi gerekir. Format takımı denen bu parçalar şişeyi doğru aralıkla ilerletir ve doğru yerde konumlandırır.\n\nDolum çubuğu, dolum çatalı, şişe tutucu pnömatik çene, ağızlama ve kapama aparatı gibi çalıştıkça aşınan parçaları imal ediyoruz.\n\nDaha büyük parçalar da yapıyoruz. PET şişirme istasyonunun taşıyıcı ana gövdesi için önce tahta model hazırlandı, dökümden sonra yüzeyler CNC ile işlendi.",
+    "sorular": [
+      {
+        "soru": "Yıldız format takımı nedir?",
+        "cevap": "Dolum hattında şişeyi bir istasyondan diğerine taşıyan, çevresinde şişe çapına göre yuvaları olan parçalardır. Şişe ölçüsü değişince format takımı da değişir."
+      },
+      {
+        "soru": "Dolum makinesi için hangi parçaları imal ediyorsunuz?",
+        "cevap": "Dolum çubuğu, dolum çatalı, helezon, yıldız format takımı, şişe tutucu çene, vakumlama, ağızlama ve konumlama aparatları."
+      },
+      {
+        "soru": "Dolum hattında arıza olursa yerinde müdahale ediyor musunuz?",
+        "cevap": "Evet. Motor bakımı, bant ve konveyör revizyonu ile yerinde müdahale yapıyoruz."
+      }
     ]
   },
   {
@@ -220,6 +274,20 @@
         "ad": "Forklift bomu",
         "foto": "img/forklift-bom.webp",
         "cizim": true
+      }
+    ],
+    "arama_baslik": "Forklift Ataşmanı, Bom ve Kanca İmalatı",
+    "arama_aciklama": "Forklift bomu, forklift bıçak kancası, palet ataşmanı ve transpalet üstü vinç imalatı. Yükünüze ve forkliftinize göre, Manisa’daki atölyemizden.",
+    "detay_baslik": "Yüke göre doğru ekipman",
+    "detay": "Forklift bomu ve bıçak kancası, paletsiz yükleri forkliftle askıda kaldırmayı sağlar. Transpalet üstü vinç, forkliftin giremediği dar alanlarda küçük yükleri kaldırıp taşımaya yarar.\n\nAtaşman seçerken forkliftin kapasitesi, bıçak ölçüsü ve yükün ağırlık merkezi birlikte değerlendirilir. Bom uzadıkça güvenle kaldırılabilecek yük azalır.",
+    "sorular": [
+      {
+        "soru": "Forklift bomu ne işe yarar?",
+        "cevap": "Forkliftin bıçaklarına takılır ve yükü kancayla askıda kaldırmayı sağlar. Kalıp, motor ve makine parçası gibi paletsiz yüklerde kullanılır."
+      },
+      {
+        "soru": "Ataşman teklifi için hangi bilgiler gerekir?",
+        "cevap": "Forkliftin markası ve kapasitesi, bıçak ölçüleri, kaldırılacak yükün ağırlığı ve boyutları."
       }
     ]
   },
@@ -276,6 +344,20 @@
         "foto": "img/uzun-araba.webp",
         "cizim": true
       }
+    ],
+    "arama_baslik": "Taşıma Arabası İmalatı: Kanban, Mil, Palet",
+    "arama_aciklama": "Çekicili kanban arabası, mil taşıma arabası, paslanmaz taşıma arabası, devirmeli hurda talaş arabası ve raflı araba imalatı. Parçanıza göre, Manisa’dan.",
+    "detay_baslik": "Parçaya göre araba",
+    "detay": "Taşınacak parçanın ölçüsü, ağırlığı ve fabrikada izleyeceği yol arabanın tasarımını belirler. 3,5 metrelik miller için yaptığımız taşıma arabaları buna örnek.\n\nÇekicili kanban arabaları malzemeyi üretim hattına düzenli aralıklarla ulaştırır. Devirmeli hurda arabası talaşı ve hurdayı boşaltmayı kolaylaştırır. Paslanmaz arabalar nemli ortamlar ve gıda üretimi için uygundur.",
+    "sorular": [
+      {
+        "soru": "Kanban taşıma arabası nedir?",
+        "cevap": "Üretim hattına malzemeyi ihtiyaç oldukça, küçük partiler halinde götüren arabadır. Çekicili modelde birkaç araba arka arkaya bağlanıp birlikte taşınır."
+      },
+      {
+        "soru": "Kendi parçamıza özel araba yaptırabilir miyiz?",
+        "cevap": "Evet. Arabayı, rafı ve tezgâhı taşınacak parçanın ölçüsüne ve ağırlığına göre imal ediyoruz."
+      }
     ]
   },
   {
@@ -331,6 +413,20 @@
         "foto": "img/ozel-plaka.webp",
         "cizim": true
       }
+    ],
+    "arama_baslik": "Özel Aparat ve Yedek Parça İmalatı, Manisa",
+    "arama_aciklama": "Projeye özel aparat, fikstür, yedek parça ve makine imalatı. Sıkma, gerdirme ve hizalama aparatları, mil, burç, saplama. Tek parça ya da seri, Manisa.",
+    "detay_baslik": "Aparat ne zaman gerekir?",
+    "detay": "Bir iş elle zor yapılıyor, uzun sürüyor ya da her seferinde farklı sonuç veriyorsa doğru aparat işi hızlandırır ve hatayı azaltır.\n\nEnerji sektörü için hidrolik saplama gerdirme aparatı, Plarad tork anahtarı aparatı ve kanat saplaması hizalama aparatı imal ettik. Beyaz eşya tarafında bulaşık makinesi üretim paleti yaptık.\n\nMil, burç ve saplama gibi yedek parçaları da tek parça ya da seri olarak imal ediyoruz.",
+    "sorular": [
+      {
+        "soru": "Tek parça aparat ya da yedek parça yapıyor musunuz?",
+        "cevap": "Evet. Tek parça da yapıyoruz, seri iş de alıyoruz. Mini Cooper bagaj kapağı açma ara parçasını 2890 adet ürettik."
+      },
+      {
+        "soru": "Aparat ile fikstür arasındaki fark nedir?",
+        "cevap": "Fikstür, parçayı işlem sırasında sabit tutar. Aparat daha geniş bir kelimedir, sıkma, gerdirme, hizalama ve taşıma yardımcılarını da kapsar."
+      }
     ]
   },
   {
@@ -372,6 +468,24 @@
         "foto": "img/robot-bazasi.webp",
         "cizim": true
       }
+    ],
+    "arama_baslik": "Paslanmaz Kaynak ve CNC İşleme, Manisa",
+    "arama_aciklama": "Paslanmaz ve kaynaklı imalat, şase ve platform, CNC işleme, lazer ve plazma kesim, boya, kaçak ve basınç testi. Manisa’da tek elden imalat.",
+    "detay_baslik": "Kesimden boyaya tek muhatap",
+    "detay": "Kesim, kaynak, boya ve CNC işleme ayrı yerlerde yapıldığında ölçü ve termin takibi zorlaşır. Biz bu adımları tek elden yürütüyoruz, siz tek muhatapla konuşuyorsunuz.\n\n745 × 2260 × 5197 mm ölçüsündeki kaynaklı şasenin malzemesini, lazer ve plazma kesimini, kaynağını ve CNC işlemesini biz yaptık. Eurobotik için ürettiğimiz robot bazasının boyasını da tamamladık.\n\nAlüminyum döküm batarya kutusunda ise CNC işlemenin ardından kaçak ve basınç testlerini yaptık.",
+    "sorular": [
+      {
+        "soru": "Büyük ölçülü kaynaklı şase yapıyor musunuz?",
+        "cevap": "Evet. Yaptığımız şaselerden biri 745 × 2260 × 5197 mm ölçüsünde."
+      },
+      {
+        "soru": "Döküm parçaların CNC işlemesini yapıyor musunuz?",
+        "cevap": "Evet. Alüminyum döküm batarya kutusunu ve PET şişirme istasyonunun döküm ana gövdesini CNC ile işledik."
+      },
+      {
+        "soru": "Paslanmaz imalat yapıyor musunuz?",
+        "cevap": "Evet. Paslanmaz ara parça ve paslanmaz taşıma arabası yaptığımız işler arasında."
+      }
     ]
   },
   {
@@ -401,6 +515,20 @@
         "ad": "Paslanmış parça kaplaması",
         "foto": "img/parca-kaplama.webp",
         "cizim": false
+      }
+    ],
+    "arama_baslik": "Fabrika Bakım Onarım ve Yerinde Müdahale",
+    "arama_aciklama": "Üretim hatlarında bakım, onarım, tadilat, motor bakımı, konveyör revizyonu ve yerinde müdahale. Manisa merkezli ekip, 2012’den beri.",
+    "detay_baslik": "Bakım ve imalat aynı yerde",
+    "detay": "Bakım ve onarım bizim ilk işimiz. Kalıp, aparat ve yedek parça imalatını da yaptığımız için onarımda gereken parçayı da imal edebiliyoruz.\n\nMotor bakımı, konveyör ve bant revizyonu, paslanmış parçaların kaplanması ve tadilat işleri bu hizmetin içinde.",
+    "sorular": [
+      {
+        "soru": "Arıza olduğunda size nasıl ulaşırım?",
+        "cevap": "En hızlı yol telefon ya da WhatsApp. Numaralar her sayfada ve İletişim sayfasında var."
+      },
+      {
+        "soru": "Nerelere hizmet veriyorsunuz?",
+        "cevap": "Atölyemiz Manisa Yunusemre’de. Tesisinizin yerini yazın, müdahale için uygunluğu birlikte konuşalım."
       }
     ]
   }

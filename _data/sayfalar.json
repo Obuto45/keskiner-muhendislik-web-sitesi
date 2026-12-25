@@ -2,31 +2,43 @@
   "kurumsal": {
     "menu": "Kurumsal",
     "baslik": "Keskiner Mühendislik",
-    "giris": "2012’den bu yana bakım, onarım ve imalat."
+    "giris": "Manisa merkezli, 2012’den bu yana bakım, onarım ve imalat.",
+    "arama_baslik": "2012’den Beri İmalat ve Bakım, Manisa",
+    "arama_aciklama": "2012’de bakım ve onarımla başladık. Bugün Manisa Yunusemre’de kalıp, aparat, makine ve konveyör imalatı yapıyoruz. ISO 9001 belgeli."
   },
   "hizmetler": {
     "menu": "Hizmetler",
     "baslik": "Hizmetlerimiz",
-    "giris": "Kalıptan konveyöre, yedek parçadan yerinde müdahaleye."
+    "giris": "Kalıptan konveyöre, yedek parçadan yerinde müdahaleye.",
+    "arama_baslik": "Kalıp, Konveyör, Makine İmalatı ve Bakım",
+    "arama_aciklama": "Kalıp, konveyör, aparat, forklift ataşmanı ve taşıma arabası imalatı, dolum hattı parçaları, paslanmaz kaynak, CNC işleme ve fabrika bakımı. Manisa."
   },
   "projeler": {
     "menu": "Projeler",
     "baslik": "Projelerimiz",
-    "giris": "Tamamladığımız işlerden örnekler. Büyütmek için fotoğrafa dokunun."
+    "giris": "Tamamladığımız işlerden örnekler. Büyütmek için fotoğrafa dokunun.",
+    "arama_baslik": "Kalıp, Aparat ve Konveyör Projeleri",
+    "arama_aciklama": "Red Bull içecek dolabı kalıpları, Mini Cooper ara parçası, Eurobotik robot bazası, konveyör revizyonu ve dolum hattı parçaları: yaptığımız işlerden örnekler."
   },
   "referanslar": {
     "menu": "Referanslar",
     "baslik": "Referanslarımız",
-    "giris": "Çözüm ortağı olduğumuz firmalar ve yönetim sistemi belgelerimiz."
+    "giris": "Çözüm ortağı olduğumuz firmalar ve yönetim sistemi belgelerimiz.",
+    "arama_baslik": "Referanslar ve ISO Belgeleri",
+    "arama_aciklama": "General Electric, Festo, CCI, Klimasan, Eurobotik ve diğer referanslarımız. ISO 9001, ISO 14001 ve ISO 45001 yönetim sistemi belgelerimiz."
   },
   "iletisim": {
     "menu": "İletişim",
     "baslik": "Bize ulaşın",
-    "giris": "Telefonla, WhatsApp’tan ya da teklif formuyla ulaşabilirsiniz."
+    "giris": "Atölyemiz Manisa Yunusemre’de. Telefonla, WhatsApp’tan ya da teklif formuyla ulaşabilirsiniz.",
+    "arama_baslik": "İletişim ve Adres, Yunusemre Manisa",
+    "arama_aciklama": "Keskiner Mühendislik telefon, WhatsApp, e-posta ve adres bilgileri. Muradiye Mahallesi, Yunusemre / Manisa. Yol tarifi alın."
   },
   "teklif": {
     "menu": "Teklif alın",
     "baslik": "Teklif alın",
-    "giris": "Üç kısa adımda işinizi anlatın."
+    "giris": "Üç kısa adımda işinizi anlatın.",
+    "arama_baslik": "Kalıp, Makine ve Konveyör İmalatı Teklifi",
+    "arama_aciklama": "Kalıp, aparat, konveyör, yedek parça ya da bakım işiniz için teklif isteyin. Teknik resim, fotoğraf ya da kısa bir açıklama yeterli."
   }
 }

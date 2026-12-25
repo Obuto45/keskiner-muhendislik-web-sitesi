@@ -3,7 +3,7 @@
   "logo_ust": "KESKİNER",
   "logo_alt": "MÜHENDİSLİK",
   "unvan": "Keskiner Teknoloji Mühendislik Makina Sanayi ve Ticaret Ltd. Şti.",
-  "aciklama": "Manisa merkezli Keskiner Mühendislik: kalıp, aparat ve özel makine imalatı, konveyör imalatı ve revizyonu, paslanmaz ve kaynak işleri, yerinde müdahale.",
+  "aciklama": "Manisa’da kalıp, aparat ve özel makine imalatı, konveyör imalatı ve revizyonu, paslanmaz kaynak, CNC işleme, bakım ve yerinde müdahale. 2012’den beri.",
   "telefonlar": [
     "0505 503 70 02",
     "0506 334 27 91"
@@ -21,5 +21,7 @@
   "facebook": "",
   "renk_ana": "#c05410",
   "renk_acik": "#d66c00",
-  "renk_koyu": "#333b38"
+  "renk_koyu": "#333b38",
+  "arama_baslik": "Manisa Kalıp, Konveyör ve Makine İmalatı",
+  "google_dogrulama": ""
 }

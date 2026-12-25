@@ -1,6 +1,6 @@
 {
   "baslik": "Kalıp, aparat ve özel makine imalatı",
-  "metin": "Beyaz eşya, otomotiv, döküm, gıda ve enerji sektörlerine imalat, revizyon ve yerinde müdahale.",
+  "metin": "Manisa’daki atölyemizden beyaz eşya, otomotiv, döküm, gıda ve enerji sektörlerine imalat, revizyon ve yerinde müdahale.",
   "dugme1": "Teklif alın",
   "dugme2": "Projelerimiz",
   "slaytlar": [
@@ -37,7 +37,7 @@
     }
   ],
   "hizmet_baslik": "Hizmetlerimiz",
-  "hizmet_metin": "Tek parça aparattan komple hat revizyonuna kadar imalatın her aşamasında yanınızdayız.",
+  "hizmet_metin": "Tek parça aparattan komple konveyör hattı revizyonuna kadar imalatın her aşamasında yanınızdayız.",
   "kurumsal_goster": true,
   "kurumsal_baslik": "Üretiminizin güvenilir çözüm ortağı",
   "kurumsal_metin": "Yalnızca belirli projelerde değil, teknik, üretim ve imalat ihtiyaçlarınızın tamamında güvenilir çözüm ortağınız olmayı hedefliyoruz.",
@@ -47,5 +47,33 @@
   "referans_goster": true,
   "referans_baslik": "Birlikte çalıştığımız firmalar",
   "cagri_baslik": "İşinizi anlatın, teklifimizi iletelim",
-  "cagri_metin": "Teknik resim, fotoğraf ya da kısa bir açıklama yeterli."
+  "cagri_metin": "Teknik resim, fotoğraf ya da kısa bir açıklama yeterli.",
+  "sorular_goster": true,
+  "sorular_baslik": "Sık sorulan sorular",
+  "sorular": [
+    {
+      "soru": "Keskiner Mühendislik ne iş yapar?",
+      "cevap": "Manisa’da kalıp, aparat ve özel makine imalatı, konveyör imalatı ve revizyonu, paslanmaz ve kaynak işleri, CNC işleme, bakım ve yerinde müdahale yapar. Beyaz eşya, otomotiv, döküm, gıda ve enerji sektörlerine çalışır."
+    },
+    {
+      "soru": "Teklif almak için ne göndermem gerekir?",
+      "cevap": "Teknik resim, parçanın fotoğrafı ya da kısa bir açıklama yeterli. Adet ve ölçü bilgisini de yazarsanız teklifi daha hızlı hazırlarız. Dosyalarınızı WhatsApp’tan iletebilirsiniz."
+    },
+    {
+      "soru": "Tek parça iş alıyor musunuz?",
+      "cevap": "Evet. Tek bir aparat ya da yedek parça da imal ediyoruz, seri iş de alıyoruz. Örneğin Mini Cooper bagaj kapağı açma ara parçasını paslanmazdan 2890 adet ürettik."
+    },
+    {
+      "soru": "Hangi firmalarla çalıştınız?",
+      "cevap": "General Electric, CCI, Festo, Klimasan, Eurobotik, Akplas, Baerlocher, Haustek, Punteks, Kayın ve Power-Packer referanslarımız arasında."
+    },
+    {
+      "soru": "Hangi kalite belgeleriniz var?",
+      "cevap": "ISO 9001 kalite, ISO 14001:2015 çevre ve ISO 45001:2018 iş sağlığı ve güvenliği yönetim sistemi belgelerimiz var."
+    },
+    {
+      "soru": "Atölyeniz nerede?",
+      "cevap": "Manisa’nın Yunusemre ilçesinde, Muradiye Mahallesi’nde. Açık adres ve yol tarifi İletişim sayfasında."
+    }
+  ]
 }
