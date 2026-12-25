@@ -1,6 +1,8 @@
 title: Keskiner Mühendislik
 lang: tr
 repository: Obuto45/keskiner-muhendislik-web-sitesi
+url: "https://keskinermuhendislik.com"
+baseurl: ""
 timezone: Europe/Istanbul
 plugins:
   - jekyll-sitemap
