@@ -71,21 +71,23 @@ function hataYazi(e){return e.durum===401?'Giriş anahtarı geçersiz ya da sür
 
 /* ---------- giriş ---------- */
 function girisEkrani(hata){$('#ust-sag').hidden=true;$('#cubuk').hidden=true;
- const [sahip,ad]=DEPO.split('/'),link='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Keskiner yonetim paneli',description:'Web sitesi yonetim paneli',target_name:sahip,expires_in:'366',contents:'write'});
+ const [sahip,ad]=DEPO.split('/'),link='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Keskiner yonetim paneli',description:'Web sitesi yonetim paneli',target_name:sahip,expires_in:'365',contents:'write'});
  const g=h('input',{type:'password',id:'sifre',autocomplete:'current-password',required:true,autocapitalize:'off',spellcheck:false}),hat=h('input',{type:'checkbox',checked:true}),m=h('div',{role:'alert'}),b=h('button',{class:'btn',type:'submit'},'Giriş yap');
  const say=t=>m.replaceChildren(h('div',{class:'uyari kotu'},h('p',{},t)));if(hata)say(hata);
  ANA.replaceChildren(h('h1',{},'Giriş'),
   h('form',{class:'kutu',async onsubmit(e){e.preventDefault();anahtar=g.value.trim();if(!anahtar)return;b.disabled=true;b.textContent='Kontrol ediliyor…';
    try{await dene();try{sessionStorage.setItem(YER,anahtar);if(hat.checked)localStorage.setItem(YER,anahtar)}catch{}await basla()}
-   catch(x){anahtar='';say(x.durum===401?'Bu anahtar geçersiz. Kopyalarken eksik kalmış olabilir.':x.durum===403||x.durum===404?'Anahtarın bu siteye izni yok. Aşağıdaki 2. adımda "'+ad+'" deposunu seçip yeni anahtar oluşturun.':hataYazi(x))}
+   catch(x){anahtar='';say(x.durum===401?'Bu anahtar geçersiz. Kopyalarken eksik kalmış olabilir.':x.durum===403||x.durum===404?'Anahtarın bu siteye izni yok. Aşağıdaki 3. adımda "'+ad+'" deposunu seçip yeni anahtar oluşturun.':hataYazi(x))}
    b.disabled=false;b.textContent='Giriş yap'}},
    h('input',{type:'text',name:'kullanici',autocomplete:'username',value:'keskiner-panel',hidden:true}),
    h('div',{class:'alan'},h('label',{for:'sifre'},'Giriş anahtarı'),g),h('div',{class:'alan'},h('label',{class:'anahtar'},hat,'Bu cihazda açık kalsın')),b,m),
-  h('section',{class:'kutu'},h('h2',{},'Anahtarınız yok mu?'),h('p',{class:'acikla'},'Bir kez oluşturursunuz, bir yıl geçerlidir. Şifre gibidir, kimseyle paylaşmayın.'),
+  h('section',{class:'kutu'},h('h2',{},'Anahtarınız yok mu?'),h('p',{class:'acikla'},'Şifre gibidir, kimseyle paylaşmayın. Süresi dolunca aynı yoldan yenisini alırsınız.'),
    h('ol',{class:'adim'},h('li',{},'GitHub’ın anahtar sayfasını açın. Alanlar hazır dolu gelir.',h('br'),h('a',{class:'btn',href:link,target:'_blank',rel:'noopener'},'Anahtar sayfasını aç')),
+    h('li',{},h('b',{},'Expiration'),' (Son kullanma) bölümündeki tarihe bakın. Daha uzun süre için ',h('b',{},'Custom'),' (Özel) seçip bir yıl sonrasını işaretleyin.'),
     h('li',{},h('b',{},'Repository access'),' (Depo erişimi) bölümünde ',h('b',{},'Only select repositories'),' seçeneğini işaretleyin, listeden ',h('b',{},ad),' deposunu seçin.'),
     h('li',{},'En alttaki yeşil ',h('b',{},'Generate token'),' (Belirteç oluştur) düğmesine basıp onaylayın.'),
-    h('li',{},'Çıkan ',h('b',{},'github_pat_'),' ile başlayan kodu kopyalayıp yukarıya yapıştırın.'))))}
+    h('li',{},'Çıkan ',h('b',{},'github_pat_'),' ile başlayan kodu hemen kopyalayıp yukarıya yapıştırın. GitHub bu kodu yalnızca bir kez gösterir.')),
+   h('p',{},'Kodu kopyalayamadıysanız GitHub’da anahtarınızı açıp ',h('b',{},'Regenerate token'),' (Belirteci yeniden oluştur) düğmesine basın, yeni kod çıkar.')))}
 /* Yazma izni, siteyi değiştirmeyen boş bir nesneyle sınanır */
 async function dene(){const r=await api('');dal=r.default_branch;await api('/git/blobs',{content:'panel',encoding:'utf-8'})}
 async function basla(){ANA.replaceChildren(h('p',{class:'bekle'},'Yükleniyor…'));await yukle();$('#ust-sag').hidden=false;
