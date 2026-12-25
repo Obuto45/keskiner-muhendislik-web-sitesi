@@ -1,0 +1,1 @@
+<div class="hizmetler">{% for x in site.data.hizmetler %}<a class="gel" href="{{ kok }}hizmetler/{{ x.id }}/"><span class="r">{% if x.foto != '' %}<img src="{{ kok }}{{ x.foto | escape }}" alt="" loading="lazy">{% endif %}</span><b>{{ x.ad | escape }}</b><span class="k">{{ x.kisa | escape }}</span></a>{% endfor %}</div>

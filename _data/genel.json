@@ -1,0 +1,25 @@
+{
+  "firma": "Keskiner Mühendislik",
+  "logo_ust": "KESKİNER",
+  "logo_alt": "MÜHENDİSLİK",
+  "unvan": "Keskiner Teknoloji Mühendislik Makina Sanayi ve Ticaret Ltd. Şti.",
+  "aciklama": "Manisa merkezli Keskiner Mühendislik: kalıp, aparat ve özel makine imalatı, konveyör imalatı ve revizyonu, paslanmaz ve kaynak işleri, yerinde müdahale.",
+  "telefonlar": [
+    "0505 503 70 02",
+    "0506 334 27 91"
+  ],
+  "whatsapp": "0505 503 70 02",
+  "whatsapp_mesaj": "Merhaba, web sitenizden yazıyorum.",
+  "whatsapp_goster": true,
+  "eposta": "info@keskinermuhendislik.com.tr",
+  "eposta_satinalma": "satinalma@keskinermuhendislik.com.tr",
+  "adres": "Muradiye Mah. 31 (OSB) Sk. B2 Blok No: 2/2E\nYunusemre / Manisa",
+  "harita": "https://www.google.com/maps/search/?api=1&query=Muradiye+Mah.+31+Sk.+B2+Blok+No+2%2F2E+Yunusemre+Manisa",
+  "harita_gomme": "",
+  "instagram": "",
+  "linkedin": "",
+  "facebook": "",
+  "renk_ana": "#c05410",
+  "renk_acik": "#d66c00",
+  "renk_koyu": "#333b38"
+}

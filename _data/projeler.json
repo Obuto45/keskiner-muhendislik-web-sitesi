@@ -1,0 +1,234 @@
+[
+  {
+    "ad": "Yedek parça imalatı",
+    "not": "Mil, burç ve saplama grubu.",
+    "sektor": "enerji",
+    "foto": "img/yedek-parca.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Mini Cooper bagaj kapağı açma ara parçası",
+    "not": "Paslanmaz, 2890 adet.",
+    "sektor": "kaynak",
+    "foto": "img/mini-cooper.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Hat yenileme ve konveyör imalatı",
+    "not": "Gıda ve içecek hatlarında revizyon ve sıfır imalat.",
+    "sektor": "gida",
+    "foto": "img/konveyor-kaynak.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Plarad tork anahtarı aparatı",
+    "not": "",
+    "sektor": "enerji",
+    "foto": "img/plarad-aparat.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Hub bağlantı bazası",
+    "not": "",
+    "sektor": "enerji",
+    "foto": "img/hub-baza-cad.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Hidrolik saplama gerdirme aparatı",
+    "not": "",
+    "sektor": "enerji",
+    "foto": "img/hidrolik-gerdirme.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Dolum çatalı",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/dolum-catali.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Mil taşıma arabaları",
+    "not": "3,5 metre.",
+    "sektor": "tasima",
+    "foto": "img/mil-tasima.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Red Bull içecek dolabı poliüretan kalıbı",
+    "not": "Dolabın plastik ve sac parçaları gruplandıktan sonra yalıtım için poliüretan basılır. Bu kalıp, basınç altında dolabın şişmesini önler.",
+    "sektor": "beyaz",
+    "foto": "img/redbull-poliuretan.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Taşıma kasası (case)",
+    "not": "Ekipmana göre süngerli iç yuva.",
+    "sektor": "enerji",
+    "foto": "img/case-acik.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Motor bakımları",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/motor-bakim.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Kaynaklı şase, 745 × 2260 × 5197 mm",
+    "not": "Komple malzeme, lazer ve plazma kesim, kaynak ve CNC işleme tarafımızca yapıldı.",
+    "sektor": "kaynak",
+    "foto": "img/kaynakli-sase.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Şişe vakumlama aparatı",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/sise-vakumlama.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Çamaşır makinesi çekmece serigrafi kalıbı",
+    "not": "",
+    "sektor": "beyaz",
+    "foto": "img/cekmece-serigrafi.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "PET şişirme istasyonu taşıyıcı ana gövde",
+    "not": "Tahta model yapıldı, dökümden sonra yüzeyleri CNC ile işlendi.",
+    "sektor": "gida",
+    "foto": "img/pet-ana-govde.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Çekicili kanban taşıma arabaları",
+    "not": "",
+    "sektor": "tasima",
+    "foto": "img/kanban-araba.webp",
+    "cizim": false,
+    "one_cikan": true
+  },
+  {
+    "ad": "Batarya kutusu CNC işleme ve basınç testi",
+    "not": "Alüminyum döküm olarak gelen gövdenin CNC işlemesi, kaçak ve basınç testleri tarafımızca yapıldı.",
+    "sektor": "kaynak",
+    "foto": "img/batarya-kutusu.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Konveyör revizyonu",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/hat-revizyon.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Red Bull içecek dolabı iç plastiği termoform kalıbı",
+    "not": "Dolabın raf detaylarını taşıyan beyaz iç plastiğin kalıbı.",
+    "sektor": "beyaz",
+    "foto": "img/redbull-termoform.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Forklift bıçak kancası",
+    "not": "",
+    "sektor": "tasima",
+    "foto": "img/bicak-kancasi.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Robot bazası",
+    "not": "Eurobotik için lazer ve plazma kesim, kaynak, boya ve CNC işleme tarafımızca yapıldı.",
+    "sektor": "kaynak",
+    "foto": "img/robot-bazasi.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Konveyör rulo imalatı",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/rulo-imalat.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Paslanmaz taşıma arabaları",
+    "not": "",
+    "sektor": "tasima",
+    "foto": "img/paslanmaz-araba.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Kanat saplaması hizalama aparatı",
+    "not": "",
+    "sektor": "enerji",
+    "foto": "img/kanat-hizalama.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Devirmeli hurda talaş arabası",
+    "not": "",
+    "sektor": "tasima",
+    "foto": "img/hurda-araba.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Bulaşık makinesi üretim paleti",
+    "not": "Hattın başında boş giren palet, gruplama yapılarak hattın sonunda bulaşık makinesiyle çıkar.",
+    "sektor": "beyaz",
+    "foto": "img/bulasik-palet.webp",
+    "cizim": true,
+    "one_cikan": false
+  },
+  {
+    "ad": "Şişe tutucu pnömatik çene",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/pnomatik-cene-foto.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Paslanmış parça kaplaması",
+    "not": "",
+    "sektor": "enerji",
+    "foto": "img/parca-kaplama.webp",
+    "cizim": false,
+    "one_cikan": false
+  },
+  {
+    "ad": "Şişe dolum aparatı",
+    "not": "",
+    "sektor": "gida",
+    "foto": "img/sise-dolum.webp",
+    "cizim": false,
+    "one_cikan": false
+  }
+]

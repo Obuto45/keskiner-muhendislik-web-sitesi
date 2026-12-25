@@ -1,0 +1,51 @@
+{
+  "baslik": "Kalıp, aparat ve özel makine imalatı",
+  "metin": "Beyaz eşya, otomotiv, döküm, gıda ve enerji sektörlerine imalat, revizyon ve yerinde müdahale.",
+  "dugme1": "Teklif alın",
+  "dugme2": "Projelerimiz",
+  "slaytlar": [
+    {
+      "foto": "img/acilis-konveyor.webp",
+      "ad": "Konveyör imalatı"
+    },
+    {
+      "foto": "img/acilis-yedek-parca.webp",
+      "ad": "Yedek parça imalatı"
+    },
+    {
+      "foto": "img/acilis-gerdirme.webp",
+      "ad": "Hidrolik saplama gerdirme aparatı"
+    }
+  ],
+  "sayilar_goster": true,
+  "sayilar": [
+    {
+      "sayi": "2012",
+      "ad": "yılından beri sektörde"
+    },
+    {
+      "sayi": "5",
+      "ad": "farklı sektöre imalat"
+    },
+    {
+      "sayi": "11",
+      "ad": "referans firma"
+    },
+    {
+      "sayi": "3",
+      "ad": "ISO belgesi"
+    }
+  ],
+  "hizmet_baslik": "Hizmetlerimiz",
+  "hizmet_metin": "Tek parça aparattan komple hat revizyonuna kadar imalatın her aşamasında yanınızdayız.",
+  "kurumsal_goster": true,
+  "kurumsal_baslik": "Üretiminizin güvenilir çözüm ortağı",
+  "kurumsal_metin": "Yalnızca belirli projelerde değil, teknik, üretim ve imalat ihtiyaçlarınızın tamamında güvenilir çözüm ortağınız olmayı hedefliyoruz.",
+  "kurumsal_foto": "img/acilis-kanban.webp",
+  "proje_goster": true,
+  "proje_baslik": "Projelerimizden",
+  "referans_goster": true,
+  "referans_baslik": "Birlikte çalıştığımız firmalar",
+  "cagri_baslik": "İşinizi anlatın, teklifimizi iletelim",
+  "cagri_metin": "Teknik resim, fotoğraf ya da kısa bir açıklama yeterli."
+}

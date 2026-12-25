@@ -1,0 +1,22 @@
+[
+  {
+    "id": "enerji",
+    "ad": "Enerji"
+  },
+  {
+    "id": "gida",
+    "ad": "Gıda ve içecek"
+  },
+  {
+    "id": "beyaz",
+    "ad": "Beyaz eşya ve soğutucu"
+  },
+  {
+    "id": "tasima",
+    "ad": "Taşıma ve kaldırma"
+  },
+  {
+    "id": "kaynak",
+    "ad": "CNC ve kaynaklı imalat"
+  }
+]

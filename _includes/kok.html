@@ -1,0 +1,5 @@
+{%- comment -%} Bulunulan sayfadan site köküne göreli yol {%- endcomment -%}
+{%- assign derinlik = page.url | split: '/' | size -%}
+{%- if page.url == '/404.html' -%}{%- assign kok = site.baseurl | append: '/' -%}
+{%- elsif derinlik < 2 -%}{%- assign kok = './' -%}
+{%- else -%}{%- assign kok = '' -%}{%- for i in (2..derinlik) -%}{%- assign kok = kok | append: '../' -%}{%- endfor -%}{%- endif -%}

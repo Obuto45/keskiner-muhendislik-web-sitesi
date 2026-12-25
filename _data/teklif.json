@@ -1,0 +1,19 @@
+{
+  "eposta": "info@keskinermuhendislik.com.tr",
+  "malzemeler": [
+    "Çelik",
+    "Paslanmaz",
+    "Alüminyum",
+    "Plastik",
+    "Emin değilim"
+  ],
+  "terminler": [
+    "Acil",
+    "1 ay içinde",
+    "1-3 ay",
+    "Fiyat araştırıyorum"
+  ],
+  "tesekkur_baslik": "Talebiniz bize ulaştı",
+  "tesekkur_metin": "İnceleyip sizinle iletişime geçeceğiz.",
+  "bilgi": "Bilgileriniz yalnızca size teklif vermek için kullanılır ve FormSubmit e-posta hizmeti üzerinden bize iletilir."
+}

@@ -1,0 +1,13 @@
+---
+sayfa: iletisim
+permalink: /iletisim/
+---
+{%- include kok.html -%}{%- assign g = site.data.genel -%}
+{%- assign wa = g.whatsapp | remove: ' ' | remove_first: '0' | prepend: '90' -%}
+<section class="in band ulas">
+ <div class="gel"><h2>Telefon</h2>{% for t in g.telefonlar %}<a class="iri" href="tel:{{ t | remove: ' ' | remove_first: '0' | prepend: '+90' }}">{{ t | escape }}</a>{% endfor %}
+  {% if g.whatsapp != '' %}<a class="btn yesil" href="https://wa.me/{{ wa }}?text={{ g.whatsapp_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{% include whatsapp.html %}WhatsApp’tan yazın</a>{% endif %}</div>
+ <div class="gel"><h2>E-posta</h2><a href="mailto:{{ g.eposta | escape }}">{{ g.eposta | escape }}</a>{% if g.eposta_satinalma != '' %}<h2>Satın alma</h2><a href="mailto:{{ g.eposta_satinalma | escape }}">{{ g.eposta_satinalma | escape }}</a>{% endif %}</div>
+ <div class="gel"><h2>Adres</h2><p>{{ g.adres | escape | newline_to_br }}</p>{% if g.harita != '' %}<a class="btn" href="{{ g.harita | escape }}" target="_blank" rel="noopener">Yol tarifi alın</a>{% endif %}</div>
+</section>
+{% if g.harita_gomme != '' %}<iframe class="harita" src="{{ g.harita_gomme | escape }}" title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>{% endif %}

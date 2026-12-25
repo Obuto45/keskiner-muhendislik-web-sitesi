@@ -1,0 +1,407 @@
+[
+  {
+    "id": "kalip-imalati",
+    "ad": "Kalıp imalatı",
+    "kisa": "Vakum, poliüretan ve serigrafi kalıpları.",
+    "metin": "Buzdolabı ve soğutucu gövdeleri için vakum (termoform) ve poliüretan kalıpları, beyaz eşya parçalarının baskısı için serigrafi kalıpları imal ediyoruz.",
+    "foto": "img/cekmece-serigrafi.webp",
+    "maddeler": [
+      "Vakum ve termoform kalıpları",
+      "Poliüretan kalıpları",
+      "Serigrafi kalıpları"
+    ],
+    "urunler": [
+      {
+        "ad": "Termoform kalıbı ve kalıptan çıkan gövde",
+        "foto": "img/vakum-1.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Poliüretan gövde kalıbı",
+        "foto": "img/poliuretan-1.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Kalıp takımı",
+        "foto": "img/vakum-2.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Kalıp grupları",
+        "foto": "img/poliuretan-2.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Serigrafi kalıbı",
+        "foto": "img/serigrafi-1.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Serigrafi kalıbı",
+        "foto": "img/serigrafi-2.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Çamaşır makinesi çekmece serigrafi kalıbı",
+        "foto": "img/cekmece-serigrafi.webp",
+        "cizim": false
+      }
+    ]
+  },
+  {
+    "id": "konveyor",
+    "ad": "Konveyör imalatı ve revizyonu",
+    "kisa": "Rulolu ve bantlı konveyör, hat yenileme.",
+    "metin": "Sıfırdan rulolu ve bantlı konveyör imal ediyor, mevcut hatların bakımını, bant revizyonunu ve yenilemesini yapıyoruz.",
+    "foto": "img/konveyor-kaynak.webp",
+    "maddeler": [
+      "Rulolu konveyör",
+      "Bantlı konveyör",
+      "Hat yenileme ve bant revizyonu",
+      "Konveyör rulo imalatı"
+    ],
+    "urunler": [
+      {
+        "ad": "Konveyör imalatı",
+        "foto": "img/konveyor-kaynak.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Konveyör revizyonu",
+        "foto": "img/hat-revizyon.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Konveyör rulo imalatı",
+        "foto": "img/rulo-imalat.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Rulolu konveyör",
+        "foto": "img/rulolu-konveyor.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Bantlı konveyör",
+        "foto": "img/bantli-konveyor.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "gida-ve-icecek",
+    "ad": "Gıda ve içecek sektörü",
+    "kisa": "Dolum hattı yedek parçaları ve format takımları.",
+    "metin": "Dolum hatlarının yedek parçalarını, format takımlarını ve aparatlarını imal ediyoruz. Motor bakımı, bant ve konveyör revizyonu ile yerinde müdahale de bu işin parçası.",
+    "foto": "img/dolum-catali.webp",
+    "maddeler": [
+      "Yıldız format takımları ve helezonlar",
+      "Dolum çubukları ve çatalları",
+      "Şişe vakumlama, ağızlama ve konumlama aparatları",
+      "PET şişirme istasyonu parçaları"
+    ],
+    "urunler": [
+      {
+        "ad": "Dolum çatalı",
+        "foto": "img/dolum-catali.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Şişe vakumlama aparatı",
+        "foto": "img/sise-vakumlama.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Şişe dolum aparatı",
+        "foto": "img/sise-dolum.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Şişe tutucu pnömatik çene",
+        "foto": "img/pnomatik-cene-foto.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Yıldız format takımları",
+        "foto": "img/yildiz-format.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Dolum çubukları",
+        "foto": "img/dolum-cubugu.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Dolum çatalları",
+        "foto": "img/dolum-catali-cad.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Şişe vakumlama aparatları",
+        "foto": "img/sise-vakumlama-cad.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Helezon imalatları",
+        "foto": "img/helezon.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Dolum çubuğu çıkarma aparatları",
+        "foto": "img/dolum-cubugu-cikarma.webp",
+        "cizim": true
+      },
+      {
+        "ad": "PET şişirme istasyonu taşıyıcı ana gövde",
+        "foto": "img/pet-govde.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Kasa durdurma aparatları",
+        "foto": "img/kasa-durdurma.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Şişe ağızlama aparatı",
+        "foto": "img/sise-agizlama.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Dolum makinesi kapama aparatı",
+        "foto": "img/kapama.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Şişe konumlama aparatı",
+        "foto": "img/sise-konumlama.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Şişe tutucu pnömatik çene",
+        "foto": "img/pnomatik-cene.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "kaldirma-ekipmanlari",
+    "ad": "Kaldırma ekipmanları",
+    "kisa": "Forklift ve transpalet için kanca, bom, ataşman.",
+    "metin": "Forklift ve transpaletler için kanca, bom ve ataşman imal ediyoruz.",
+    "foto": "img/bicak-kancasi.webp",
+    "maddeler": [
+      "Forklift bıçak kancası",
+      "Transpalet üstü vinç",
+      "Forklift bomu",
+      "Palet ataşmanı"
+    ],
+    "urunler": [
+      {
+        "ad": "Forklift bıçak kancası",
+        "foto": "img/bicak-kancasi.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Forklift bıçak kancası",
+        "foto": "img/forklift-kancasi.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Transpalet üstü vinç",
+        "foto": "img/transpalet-vinc.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Forklift palet ataşmanı",
+        "foto": "img/palet-atasman.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Forklift bomu",
+        "foto": "img/forklift-bom.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "tasima-araclari",
+    "ad": "Taşıma araçları",
+    "kisa": "Kanban, mil, hurda ve palet taşıma arabaları.",
+    "metin": "Parçanıza ve hattınıza göre araba, raf ve tezgâh imal ediyoruz.",
+    "foto": "img/kanban-araba.webp",
+    "maddeler": [
+      "Çekicili kanban taşıma arabaları",
+      "Mil ve uzun parça taşıma arabaları",
+      "Paslanmaz taşıma arabaları",
+      "Devirmeli hurda talaş arabaları"
+    ],
+    "urunler": [
+      {
+        "ad": "Çekicili kanban taşıma arabaları",
+        "foto": "img/kanban-araba.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Mil taşıma arabaları, 3,5 metre",
+        "foto": "img/mil-tasima.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Paslanmaz taşıma arabaları",
+        "foto": "img/paslanmaz-araba.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Devirmeli hurda talaş arabası",
+        "foto": "img/hurda-araba.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Palet taşıma arabası",
+        "foto": "img/palet-arabasi.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Kollu raf arabası",
+        "foto": "img/kollu-raf.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Raflı tezgâh arabası",
+        "foto": "img/tezgah-arabasi.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Uzun parça taşıma arabası",
+        "foto": "img/uzun-araba.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "aparat-ve-ozel-imalat",
+    "ad": "Aparat ve özel imalat",
+    "kisa": "Projeye özel aparat, yedek parça ve makine.",
+    "metin": "Standart ürünle çözülmeyen ihtiyaçlar için projeye özel aparat, yedek parça ve makine imal ediyoruz.",
+    "foto": "img/hidrolik-gerdirme.webp",
+    "maddeler": [
+      "Sıkma, gerdirme ve hizalama aparatları",
+      "Yedek parça imalatı",
+      "Makine imalatı",
+      "Özel taşıma kasaları"
+    ],
+    "urunler": [
+      {
+        "ad": "Hidrolik saplama gerdirme aparatı",
+        "foto": "img/hidrolik-gerdirme.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Plarad tork anahtarı aparatı",
+        "foto": "img/plarad-aparat.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Yedek parça imalatı",
+        "foto": "img/yedek-parca.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Taşıma kasası (case)",
+        "foto": "img/case-acik.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Özel imalat taşıyıcı plaka",
+        "foto": "img/aluminyum-govde.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Hub bağlantı bazası",
+        "foto": "img/hub-baza-cad.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Kanat saplaması hizalama aparatı",
+        "foto": "img/kanat-hizalama.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Özel imalat plakalar",
+        "foto": "img/ozel-plaka.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "kaynak-ve-cnc",
+    "ad": "Paslanmaz, kaynak ve CNC",
+    "kisa": "Kaynaklı şase, platform, CNC işleme.",
+    "metin": "Malzeme temininden lazer ve plazma kesime, kaynaktan boya ve CNC işlemeye kadar işi tek elden tamamlıyoruz.",
+    "foto": "img/paslanmaz-araba.webp",
+    "maddeler": [
+      "Paslanmaz ve kaynak işleri",
+      "Platform ve şase imalatı",
+      "CNC işleme",
+      "Lazer ve plazma kesim",
+      "Kaçak ve basınç testi"
+    ],
+    "urunler": [
+      {
+        "ad": "Paslanmaz ara parça",
+        "foto": "img/mini-cooper.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Paslanmaz taşıma arabası",
+        "foto": "img/paslanmaz-araba.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Kaynaklı şase",
+        "foto": "img/kaynakli-sase.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Batarya kutusu CNC işleme",
+        "foto": "img/batarya-kutusu.webp",
+        "cizim": true
+      },
+      {
+        "ad": "Robot bazası",
+        "foto": "img/robot-bazasi.webp",
+        "cizim": true
+      }
+    ]
+  },
+  {
+    "id": "bakim-ve-yerinde-mudahale",
+    "ad": "Bakım ve yerinde müdahale",
+    "kisa": "Bakım, onarım, tadilat ve motor bakımı.",
+    "metin": "2012’de bakım, onarım ve tadilatla başladığımız bu işi bugün de sahada, hattınızın başında sürdürüyoruz.",
+    "foto": "img/motor-bakim.webp",
+    "maddeler": [
+      "Bakım, onarım ve tadilat",
+      "Yerinde müdahale",
+      "Motor bakımları",
+      "Paslanmış parça kaplaması"
+    ],
+    "urunler": [
+      {
+        "ad": "Motor bakımları",
+        "foto": "img/motor-bakim.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Konveyör revizyonu",
+        "foto": "img/hat-revizyon.webp",
+        "cizim": false
+      },
+      {
+        "ad": "Paslanmış parça kaplaması",
+        "foto": "img/parca-kaplama.webp",
+        "cizim": false
+      }
+    ]
+  }
+]

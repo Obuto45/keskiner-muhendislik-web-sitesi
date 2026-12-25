@@ -1,0 +1,1 @@
+<ul class="belgeler">{% for b in site.data.belgeler %}<li class="gel">{% if b.foto != '' %}<img src="{{ kok }}{{ b.foto | escape }}" alt="{{ b.ad | escape }} belgesi" loading="lazy">{% endif %}<b>{{ b.ad | escape }}</b><span>{{ b.metin | escape }}</span></li>{% endfor %}</ul>

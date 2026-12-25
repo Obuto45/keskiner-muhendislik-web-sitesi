@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://formsubmit.co; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="depo" content="{{ site.repository }}">
+<title>Yönetim paneli | {{ site.data.genel.firma | escape }}</title>
+<link rel="icon" type="image/svg+xml" href="../img/keskiner-isaret.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600&family=Jost:wght@500;600&display=swap">
+<link rel="stylesheet" href="panel.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<header id="ust"><a href="#" class="marka"><img src="../img/keskiner-isaret.svg" alt="" width="38" height="33"><b>Yönetim paneli</b></a><span id="ust-sag" hidden><a href="../" target="_blank" rel="noopener">Siteyi aç</a><button type="button" id="cikis">Çıkış</button></span></header>
+<main id="ana"><p class="bekle">Yükleniyor…</p></main>
+<div id="cubuk" hidden><p id="cubuk-m"></p><div><button type="button" class="sade" id="vazgec">Vazgeç</button><button type="button" class="btn" id="yayinla">Yayınla</button></div></div>
+<div id="bildirim" role="status" aria-live="polite"></div>
+<noscript>Panel için JavaScript açık olmalı.</noscript>
+<script src="panel.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

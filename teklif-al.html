@@ -1,0 +1,45 @@
+---
+sayfa: teklif
+permalink: /teklif-al/
+---
+{%- include kok.html -%}{%- assign g = site.data.genel -%}{%- assign t = site.data.teklif -%}
+{%- assign wa = g.whatsapp | remove: ' ' | remove_first: '0' | prepend: '90' -%}
+<section class="in band teklif">
+<div>
+<form id="teklif" action="https://formsubmit.co/{{ t.eposta | escape }}" method="post" data-eposta="{{ t.eposta | escape }}" data-wa="{% if g.whatsapp != '' %}{{ wa }}{% endif %}">
+ <ol class="adimlar" id="adimlar" hidden><li>Konu</li><li>İşin detayı</li><li>İletişim</li></ol>
+ <input type="hidden" name="_subject" value="Web sitesinden teklif talebi">
+ <input type="hidden" name="_template" value="table">
+ <div class="bal" aria-hidden="true"><label>Boş bırakın <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+ <fieldset class="adim"><legend>Hangi konuda teklif istiyorsunuz?</legend>
+  <div class="secim">{% for h in site.data.hizmetler %}<label><input type="radio" name="Konu" value="{{ h.ad | escape }}" data-id="{{ h.id }}"><span>{{ h.ad | escape }}</span></label>{% endfor %}<label><input type="radio" name="Konu" value="Diğer"><span>Diğer / emin değilim</span></label></div>
+  <p class="hata" id="h-konu" hidden>Bir konu seçin.</p>
+ </fieldset>
+ <fieldset class="adim"><legend>İşinizi kısaca anlatın</legend>
+  <div class="alan"><label for="f-is">Yapılacak iş</label><textarea id="f-is" name="İş" required aria-describedby="h-is" placeholder="Örneğin: 2 metre bantlı konveyör, gıda hattında kullanılacak"></textarea><p class="hata" id="h-is" hidden>Yapılacak işi birkaç kelimeyle yazın.</p></div>
+  {% if t.malzemeler.size > 0 %}<div class="alan"><span class="et" id="e-m">Malzeme <small>(isteğe bağlı)</small></span><div class="hap" role="group" aria-labelledby="e-m">{% for m in t.malzemeler %}<label><input type="radio" name="Malzeme" value="{{ m | escape }}"><span>{{ m | escape }}</span></label>{% endfor %}</div></div>{% endif %}
+  <div class="alan"><label for="f-adet">Adet <small>(isteğe bağlı)</small></label><input id="f-adet" name="Adet" autocomplete="off" maxlength="60"></div>
+  {% if t.terminler.size > 0 %}<div class="alan"><span class="et" id="e-t">Ne zaman gerekiyor? <small>(isteğe bağlı)</small></span><div class="hap" role="group" aria-labelledby="e-t">{% for m in t.terminler %}<label><input type="radio" name="Termin" value="{{ m | escape }}"><span>{{ m | escape }}</span></label>{% endfor %}</div></div>{% endif %}
+ </fieldset>
+ <fieldset class="adim"><legend>Size nasıl ulaşalım?</legend>
+  <div class="cift">
+   <div class="alan"><label for="f-ad">Ad soyad</label><input id="f-ad" name="Ad soyad" autocomplete="name" required aria-describedby="h-ad"><p class="hata" id="h-ad" hidden>Adınızı yazın.</p></div>
+   <div class="alan"><label for="f-firma">Firma <small>(isteğe bağlı)</small></label><input id="f-firma" name="Firma" autocomplete="organization"></div>
+   <div class="alan"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="h-tel"><p class="hata" id="h-tel" hidden>Telefon numaranızı alan koduyla yazın.</p></div>
+   <div class="alan"><label for="f-mail">E-posta <small>(isteğe bağlı)</small></label><input id="f-mail" name="email" type="email" autocomplete="email" aria-describedby="h-mail"><p class="hata" id="h-mail" hidden>E-posta adresini kontrol edin.</p></div>
+  </div>
+ </fieldset>
+ <div class="ileri"><button class="btn sade" type="button" id="geri" hidden>Geri</button><button class="btn" type="submit" id="ileri">Teklif isteyin</button></div>
+ <div class="durum" id="durum" role="alert" hidden><p id="durum-m"></p><div class="acts"><a class="btn yesil" id="d-wa" target="_blank" rel="noopener">WhatsApp’tan gönderin</a><a class="btn sade" id="d-mail">E-postayla gönderin</a></div></div>
+ {% if t.bilgi != '' %}<p class="kucuk">{{ t.bilgi | escape }}</p>{% endif %}
+</form>
+<div class="tamam" id="tamam" hidden>
+ <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M25 43l12 12 22-25"/></svg>
+ <h2 tabindex="-1">{{ t.tesekkur_baslik | escape }}</h2><p class="buyuk">{{ t.tesekkur_metin | escape }}</p>
+ <dl class="ozet" id="ozet"></dl>
+ <div class="acts"><a class="btn yesil" id="t-wa" target="_blank" rel="noopener">{% include whatsapp.html %}Fotoğraf veya teknik resim gönderin</a><a class="btn sade" href="{{ kok }}">Ana sayfa</a></div>
+</div>
+</div>
+<aside class="yanda"><h2>Hemen konuşalım</h2>{% for n in g.telefonlar %}<a href="tel:{{ n | remove: ' ' | remove_first: '0' | prepend: '+90' }}">{{ n | escape }}</a>{% endfor %}<a href="mailto:{{ g.eposta | escape }}">{{ g.eposta | escape }}</a></aside>
+</section>
+<script src="{{ kok }}assets/teklif.js?v={{ site.time | date: '%s' }}"></script>

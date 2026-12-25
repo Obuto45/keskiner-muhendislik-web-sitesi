@@ -1,0 +1,32 @@
+{
+  "kurumsal": {
+    "menu": "Kurumsal",
+    "baslik": "Keskiner Mühendislik",
+    "giris": "2012’den bu yana bakım, onarım ve imalat."
+  },
+  "hizmetler": {
+    "menu": "Hizmetler",
+    "baslik": "Hizmetlerimiz",
+    "giris": "Kalıptan konveyöre, yedek parçadan yerinde müdahaleye."
+  },
+  "projeler": {
+    "menu": "Projeler",
+    "baslik": "Projelerimiz",
+    "giris": "Tamamladığımız işlerden örnekler. Büyütmek için fotoğrafa dokunun."
+  },
+  "referanslar": {
+    "menu": "Referanslar",
+    "baslik": "Referanslarımız",
+    "giris": "Çözüm ortağı olduğumuz firmalar ve yönetim sistemi belgelerimiz."
+  },
+  "iletisim": {
+    "menu": "İletişim",
+    "baslik": "Bize ulaşın",
+    "giris": "Telefonla, WhatsApp’tan ya da teklif formuyla ulaşabilirsiniz."
+  },
+  "teklif": {
+    "menu": "Teklif alın",
+    "baslik": "Teklif alın",
+    "giris": "Üç kısa adımda işinizi anlatın."
+  }
+}

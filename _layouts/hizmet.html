@@ -1,0 +1,15 @@
+---
+layout: ana
+---
+{%- include kok.html -%}{%- assign h = site.data.hizmetler | where: 'id', page.hizmet | first -%}
+<section class="in band iki">
+ <div class="gel"><p class="buyuk">{{ h.metin | escape | newline_to_br }}</p>
+  {% if h.maddeler.size > 0 %}<ul class="tik">{% for m in h.maddeler %}<li>{{ m | escape }}</li>{% endfor %}</ul>{% endif %}
+  <a class="btn" href="{{ kok }}teklif-al/?konu={{ h.id }}">Bu iş için teklif alın</a></div>
+ {% if h.foto != '' %}<div class="egik gel"><img src="{{ kok }}{{ h.foto | escape }}" alt="{{ h.ad | escape }}"></div>{% endif %}
+</section>
+{% if h.urunler.size > 0 %}<section class="acik band"><div class="in">
+ <h2 class="gel">İmalat örnekleri</h2>
+ <div class="kart-izgara" data-galeri>{% for u in h.urunler %}{% include kart.html x=u %}{% endfor %}</div>
+</div></section>{% endif %}
+<section class="in band diger"><h2>Diğer hizmetler</h2><ul>{% for x in site.data.hizmetler %}{% unless x.id == h.id %}<li><a href="{{ kok }}hizmetler/{{ x.id }}/">{{ x.ad | escape }}</a></li>{% endunless %}{% endfor %}</ul></section>

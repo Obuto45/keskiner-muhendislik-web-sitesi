@@ -1,0 +1,7 @@
+---
+sayfa: referanslar
+permalink: /referanslar/
+---
+{%- include kok.html -%}
+<section class="in band"><ul class="logolar">{% for r in site.data.referanslar %}<li class="gel"><img src="{{ kok }}{{ r.foto | escape }}" alt="{{ r.ad | escape }}" loading="lazy"></li>{% endfor %}</ul></section>
+<section class="acik band"><div class="in"><h2 class="gel">Belgelerimiz</h2>{% include belgeler.html %}</div></section>

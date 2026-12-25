@@ -1,0 +1,71 @@
+{%- include kok.html -%}
+{%- assign g = site.data.genel -%}{%- assign sy = site.data.sayfalar -%}
+{%- assign s = sy[page.sayfa] -%}
+{%- if page.hizmet -%}{%- assign h = site.data.hizmetler | where: 'id', page.hizmet | first -%}{%- endif -%}
+{%- assign baslik = h.ad | default: s.baslik | default: page.title -%}
+{%- assign tl = g.telefonlar[0] | remove: ' ' | remove_first: '0' | prepend: '+90' -%}
+{%- assign wa = g.whatsapp | remove: ' ' | remove_first: '0' | prepend: '90' -%}
+{%- assign menu1 = 'kurumsal,hizmetler,projeler,referanslar,iletisim' | split: ',' -%}{%- assign menu2 = 'kurumsal,projeler,referanslar,iletisim' | split: ',' -%}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == '/' %}{{ g.firma | escape }}{% if site.data.anasayfa.baslik != '' %}: {{ site.data.anasayfa.baslik | escape }}{% endif %}{% elsif baslik == g.firma %}{{ s.menu | escape }} | {{ g.firma | escape }}{% else %}{{ baslik | escape }} | {{ g.firma | escape }}{% endif %}</title>
+<meta name="description" content="{{ h.metin | default: g.aciklama | escape }}">
+<meta name="theme-color" content="{{ g.renk_koyu | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="{{ baslik | default: g.firma | escape }}">
+<meta property="og:description" content="{{ h.kisa | default: g.aciklama | escape }}">
+<meta property="og:image" content="{{ '/img/paylasim.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ kok }}img/keskiner-isaret.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ kok }}assets/site.css?v={{ site.time | date: '%s' }}">
+<style>:root{--or2:{{ g.renk_ana | escape }};--or:{{ g.renk_acik | escape }};--char:{{ g.renk_koyu | escape }}}</style>
+{% if page.url == '/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ g.unvan | jsonify }},"alternateName":{{ g.firma | jsonify }},"telephone":{{ g.telefonlar | jsonify }},"email":{{ g.eposta | jsonify }},"address":{{ g.adres | jsonify }},"url":{{ '/' | absolute_url | jsonify }}}</script>{% endif %}
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+{% include renkler-svg.html %}
+<div class="serit"><div class="in">
+ <span>{% for t in g.telefonlar %}<a href="tel:{{ t | remove: ' ' | remove_first: '0' | prepend: '+90' }}">{{ t | escape }}</a>{% endfor %}</span>
+ <a href="mailto:{{ g.eposta | escape }}">{{ g.eposta | escape }}</a>
+</div></div>
+<header>
+ <div class="in">
+  <a class="logo" href="{{ kok }}" aria-label="{{ g.firma | escape }}, ana sayfa">{% include logo.html %}</a>
+  <nav id="nav" aria-label="Ana menü">
+   {% for k in menu1 %}<a href="{{ kok }}{{ k }}/"{% if page.sayfa == k or page.bolum == k %} aria-current="page"{% endif %}>{{ sy[k].menu | escape }}</a>
+   {% endfor %}<a class="btn" href="{{ kok }}teklif-al/">{{ sy.teklif.menu | escape }}</a>
+  </nav>
+  <button id="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+ </div>
+</header>
+<main id="icerik">
+{% if page.sayfa != 'anasayfa' and baslik %}<div class="tepe"><div class="in">
+ <p class="yol"><a href="{{ kok }}">Ana sayfa</a>{% if page.hizmet %} / <a href="{{ kok }}hizmetler/">{{ sy.hizmetler.menu | escape }}</a>{% endif %}</p>
+ <h1>{{ baslik | escape }}</h1>
+ {% assign gir = h.kisa | default: s.giris %}{% if gir != '' %}<p>{{ gir | escape }}</p>{% endif %}
+</div><span class="dilim" aria-hidden="true"></span></div>{% endif %}
+{{ content }}
+</main>
+{% unless page.sayfa == 'teklif' or page.sayfa == 'yok' %}{% assign c = site.data.anasayfa %}<section class="cagri"><div class="in gel">
+ <div><h2>{{ c.cagri_baslik | escape }}</h2><p>{{ c.cagri_metin | escape }}</p></div>
+ <div class="acts"><a class="btn beyaz" href="{{ kok }}teklif-al/{% if page.hizmet %}?konu={{ page.hizmet }}{% endif %}">{{ sy.teklif.menu | escape }}</a><a class="btn cizgi" href="tel:{{ tl }}">{{ g.telefonlar[0] | escape }}</a></div>
+</div></section>{% endunless %}
+<footer><div class="in">
+ <div class="kim"><a class="logo" href="{{ kok }}" aria-label="Ana sayfa">{% include logo.html %}</a><p>{{ g.unvan | escape }}</p>
+  {% if g.instagram != '' or g.linkedin != '' or g.facebook != '' %}<p class="sosyal">{% if g.instagram != '' %}<a href="{{ g.instagram | escape }}" rel="noopener" target="_blank">Instagram</a>{% endif %}{% if g.linkedin != '' %}<a href="{{ g.linkedin | escape }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}{% if g.facebook != '' %}<a href="{{ g.facebook | escape }}" rel="noopener" target="_blank">Facebook</a>{% endif %}</p>{% endif %}</div>
+ <div><h2>{{ sy.hizmetler.menu | escape }}</h2><ul>{% for x in site.data.hizmetler %}<li><a href="{{ kok }}hizmetler/{{ x.id }}/">{{ x.ad | escape }}</a></li>{% endfor %}</ul></div>
+ <div><h2>Site</h2><ul>{% for k in menu2 %}<li><a href="{{ kok }}{{ k }}/">{{ sy[k].menu | escape }}</a></li>{% endfor %}<li><a href="{{ kok }}teklif-al/">{{ sy.teklif.menu | escape }}</a></li></ul></div>
+ <div><h2>{{ sy.iletisim.menu | escape }}</h2><ul>{% for t in g.telefonlar %}<li><a href="tel:{{ t | remove: ' ' | remove_first: '0' | prepend: '+90' }}">{{ t | escape }}</a></li>{% endfor %}<li><a href="mailto:{{ g.eposta | escape }}">{{ g.eposta | escape }}</a></li><li>{{ g.adres | escape | newline_to_br }}</li></ul></div>
+</div><div class="in alt"><p>© {{ site.time | date: '%Y' }} {{ g.firma | escape }}</p></div></footer>
+{% if g.whatsapp_goster and g.whatsapp != '' %}<a class="wa" href="https://wa.me/{{ wa }}?text={{ g.whatsapp_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{% include whatsapp.html %}<span>WhatsApp</span></a>{% endif %}
+<dialog id="dlg" aria-labelledby="dt"><img id="di" alt=""><div class="d"><div><h2 id="dt"></h2><p id="dn"></p></div><div class="b"><button type="button" id="pv" aria-label="Önceki görsel">←</button><button type="button" id="nx" aria-label="Sonraki görsel">→</button><button type="button" id="cl">Kapat</button></div></div></dialog>
+<script src="{{ kok }}assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+title: Keskiner Mühendislik
+lang: tr
+repository: Obuto45/keskiner-muhendislik-web-sitesi
+timezone: Europe/Istanbul
+plugins:
+  - jekyll-sitemap
+collections:
+  hizmetler:
+    output: true
+    permalink: /hizmetler/:name/
+defaults:
+  - scope: { path: "", type: hizmetler }
+    values: { layout: hizmet, bolum: hizmetler }
+  - scope: { path: "" }
+    values: { layout: ana }
+exclude: [README.md]

@@ -1,0 +1,9 @@
+---
+sayfa: projeler
+permalink: /projeler/
+---
+{%- include kok.html -%}
+<section class="in band">
+ <div class="filt" id="filt" role="group" aria-label="Projeleri filtrele"><button type="button" data-f="" aria-pressed="true">Tümü</button>{% for s in site.data.sektorler %}<button type="button" data-f="{{ s.id | escape }}" aria-pressed="false">{{ s.ad | escape }}</button>{% endfor %}</div>
+ <div class="kart-izgara notlu" id="gal" data-galeri>{% for p in site.data.projeler %}{% include kart.html x=p %}{% endfor %}</div>
+</section>

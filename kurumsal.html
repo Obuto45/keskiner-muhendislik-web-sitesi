@@ -1,0 +1,14 @@
+---
+sayfa: kurumsal
+permalink: /kurumsal/
+---
+{%- include kok.html -%}{%- assign k = site.data.kurumsal -%}
+<section class="in band iki">
+ <div class="gel metin">{% assign ps = k.metin | escape | newline_to_br | strip_newlines | split: '<br /><br />' %}{% for p in ps %}<p{% if forloop.first %} class="buyuk"{% endif %}>{{ p }}</p>{% endfor %}</div>
+ {% if k.foto != '' %}<div class="egik gel"><img src="{{ kok }}{{ k.foto | escape }}" alt="{{ site.data.genel.firma | escape }} imalatı"></div>{% endif %}
+</section>
+<section class="acik band"><div class="in">
+ <h2 class="gel">{{ k.gecmis_baslik | escape }}</h2>
+ <ol class="gecmis">{% for y in k.gecmis %}<li class="gel"><b>{{ y.yil | escape }}</b><p>{{ y.metin | escape }}</p></li>{% endfor %}</ol>
+</div></section>
+<section class="in band"><h2 class="gel">Belgelerimiz</h2>{% include belgeler.html %}</section>
