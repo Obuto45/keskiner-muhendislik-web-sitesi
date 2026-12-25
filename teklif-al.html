@@ -30,7 +30,7 @@ permalink: /teklif-al/
   </div>
  </fieldset>
  <div class="ileri"><button class="btn sade" type="button" id="geri" hidden>Geri</button><button class="btn" type="submit" id="ileri">Teklif isteyin</button></div>
- <div class="durum" id="durum" role="alert" hidden><p id="durum-m"></p><div class="acts"><a class="btn yesil" id="d-wa" target="_blank" rel="noopener">WhatsApp’tan gönderin</a><a class="btn sade" id="d-mail">E-postayla gönderin</a></div></div>
+ <div class="durum" id="durum" role="alert" hidden><p id="durum-m"></p><div class="acts"><a class="btn yesil" id="d-wa" target="_blank" rel="noopener">WhatsApp’tan gönderin</a><a class="btn sade" id="d-mail">E-postayla gönderin</a></div><p class="kucuk" id="durum-k"></p></div>
  {% if t.bilgi != '' %}<p class="kucuk">{{ t.bilgi | escape }}</p>{% endif %}
 </form>
 <div class="tamam" id="tamam" hidden>

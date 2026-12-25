@@ -43,8 +43,9 @@ F.addEventListener('submit',function(e){e.preventDefault();if(mesgul||!gecerli(n
  fetch('https://formsubmit.co/ajax/'+encodeURIComponent(F.dataset.eposta),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(g),signal:k.signal})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status)})})
  .then(function(){tamam(o)})
- .catch(function(){
-  id('durum-m').textContent='Talebiniz gönderilemedi. Yazdıklarınız duruyor: tekrar deneyebilir ya da aşağıdaki yollardan biriyle bize iletebilirsiniz.';
+ .catch(function(h){var n=String(h&&h.message||''),onay=/activat/i.test(n);
+  id('durum-m').textContent=onay?'Form henüz e-posta onayı bekliyor. Talebinizi şimdilik aşağıdaki yollardan biriyle bize iletebilirsiniz.':'Talebiniz gönderilemedi. Yazdıklarınız duruyor: tekrar deneyebilir ya da aşağıdaki yollardan biriyle bize iletebilirsiniz.';
+  id('durum-k').textContent=onay||!n?'':'Hata ayrıntısı: '+(h.name==='AbortError'?'yanıt gelmedi':n.slice(0,160));
   var m='Merhaba, teklif almak istiyorum.\n\n'+yazi(o);
   id('d-wa').hidden=!F.dataset.wa;id('d-wa').href=wa(m);
   id('d-mail').href='mailto:'+F.dataset.eposta+'?subject='+encodeURIComponent(g._subject)+'&body='+encodeURIComponent(m);

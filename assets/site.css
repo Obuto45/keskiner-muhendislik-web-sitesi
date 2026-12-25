@@ -160,7 +160,7 @@ form legend{font:500 clamp(1.5rem,1.2rem + 1vw,2rem)/1.2 var(--bas);padding:0;ma
 .ileri{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.kucuk{font-size:.92rem;color:var(--mut);margin-top:18px}
 .bal{position:absolute;left:-9999px}
 .yanda{background:var(--acik);padding:26px;border-left:4px solid var(--or)}.yanda h2{font-size:1.35rem;margin-bottom:10px}.yanda a:not(.btn){display:block;padding:5px 0}.yanda .btn{margin-top:12px;width:100%}
-.durum{border:1.5px solid #a3200d;border-radius:3px;padding:18px 20px;margin-top:24px}.durum p{margin-bottom:12px}
+.durum{border:1.5px solid #a3200d;border-radius:3px;padding:18px 20px;margin-top:24px}.durum p{margin-bottom:12px}.durum .kucuk{margin:12px 0 0;overflow-wrap:anywhere}.durum .kucuk:empty{display:none}
 .tamam{text-align:left;max-width:640px}.tamam svg{width:84px;height:84px;margin-bottom:20px}.tamam h2{outline:none}
 .tamam circle,.tamam path{fill:none;stroke:var(--yesil);stroke-width:5;stroke-linecap:square}
 .tamam circle{stroke-dasharray:240;animation:ciz .7s ease-out both}.tamam path{stroke-dasharray:60;animation:ciz .35s .55s ease-out both}
