@@ -1,6 +1,8 @@
 'use strict';
 /* Keskiner yönetim paneli: içerik _data/*.json dosyalarında durur, GitHub API ile kaydedilir. */
-const API='https://api.github.com/repos/'+document.querySelector('meta[name=depo]').content,DEPO=document.querySelector('meta[name=depo]').content,YER='keskiner-panel-anahtar';
+const API='https://api.github.com/repos/'+document.querySelector('meta[name=depo]').content,DEPO=document.querySelector('meta[name=depo]').content,YER='keskiner-panel-anahtar',KASA='keskiner-panel-giris';
+/* Şifreleme yalnızca güvenli bağlantıda çalışır */
+if(!isSecureContext&&location.protocol==='http:')location.protocol='https:';
 const $=s=>document.querySelector(s),ANA=$('#ana');
 let anahtar='',dal='main',V={},ILK={},SHA={},AGAC=[],YENI={},acik=new WeakSet(),mesgul=false;
 
@@ -67,38 +69,80 @@ async function agacOku(c){const k=await api('/git/commits/'+c),a=await api('/git
 async function sonHal(){return agacOku((await api('/git/ref/heads/'+dal)).object.sha)}
 async function veriOku(a){const s={},o={};await Promise.all(DOSYA.map(async d=>{const x=a.liste.find(q=>q.path===`_data/${d}.json`);if(!x)return;s[d]=x.sha;o[d]=JSON.parse(coz((await api('/git/blobs/'+x.sha)).content))}));return {s,o}}
 async function yukle(){const a=await sonHal(),r=await veriOku(a);for(const d of DOSYA)if(!r.o[d])throw new Error('Eksik dosya: '+d);AGAC=a.liste;V=r.o;SHA=r.s;ILK=Object.fromEntries(DOSYA.map(d=>[d,yaz(V[d])]));YENI={}}
-function hataYazi(e){return e.durum===401?'Giriş anahtarı geçersiz ya da süresi dolmuş. Çıkış yapıp yeni anahtarla girin.':e.durum===403?'Anahtarın yazma izni yok ya da GitHub kısa süreliğine sınırladı. Birkaç dakika sonra tekrar deneyin.':e.durum===404?'Anahtar bu siteye erişemiyor.':e.durum?'GitHub yanıt vermedi ('+e.durum+'). Biraz sonra tekrar deneyin.':'İnternet bağlantınızı kontrol edip tekrar deneyin.'}
+function hataYazi(e){return e.durum===401?'GitHub anahtarının süresi dolmuş. Çıkış yapıp yeniden girin, panel yenisini isteyecek.':e.durum===403?'Anahtarın yazma izni yok ya da GitHub kısa süreliğine sınırladı. Birkaç dakika sonra tekrar deneyin.':e.durum===404?'Anahtar bu siteye erişemiyor.':e.durum?'GitHub yanıt vermedi ('+e.durum+'). Biraz sonra tekrar deneyin.':'İnternet bağlantınızı kontrol edip tekrar deneyin.'}
 
 /* ---------- giriş ---------- */
-function girisEkrani(hata){$('#ust-sag').hidden=true;$('#cubuk').hidden=true;
- const [sahip,ad]=DEPO.split('/'),link='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Keskiner yonetim paneli',description:'Web sitesi yonetim paneli',target_name:sahip,expires_in:'365',contents:'write'});
- const g=h('input',{type:'password',id:'sifre',autocomplete:'current-password',required:true,autocapitalize:'off',spellcheck:false}),hat=h('input',{type:'checkbox',checked:true}),m=h('div',{role:'alert'}),b=h('button',{class:'btn',type:'submit'},'Giriş yap');
- const say=t=>m.replaceChildren(h('div',{class:'uyari kotu'},h('p',{},t)));if(hata)say(hata);
+/* GitHub anahtarı yalnızca bu cihazda, kullanıcı adı ve şifreyle kilitli durur. Kullanıcı adı, şifre ve anahtar siteye ya da depoya yazılmaz. */
+const onalti=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join(''),ikili=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
+let davet=null;
+async function turet(ad,sifre,tuz){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(JSON.stringify([ad.trim().toLowerCase(),sifre])),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:tuz,iterations:600000},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function kasa(){try{return JSON.parse(localStorage.getItem(KASA))}catch{return null}}
+async function paketle(ad,sifre){const tuz=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),v=await crypto.subtle.encrypt({name:'AES-GCM',iv},await turet(ad,sifre,tuz),new TextEncoder().encode(anahtar));return {ad:ad.trim(),tuz:onalti(tuz),iv:onalti(iv),veri:onalti(v)}}
+async function kilitle(ad,sifre){localStorage.setItem(KASA,JSON.stringify(await paketle(ad,sifre)));localStorage.removeItem(YER);oturum()}
+/* Giriş linki: kilitli paket adresin # sonrasında taşınır, bu bölüm hiçbir sunucuya gönderilmez */
+function davetOku(){if(!location.hash.startsWith('#davet='))return;const m=location.hash.match(/^#davet=((?:[0-9a-f]{2})+)\.([0-9a-f]{32})\.([0-9a-f]{24})\.((?:[0-9a-f]{2})+)\.k$/);history.replaceState(null,'',location.pathname);
+ if(!m)return 'Giriş linki eksik kopyalanmış. Linkin tamamını yeniden isteyin.';
+ davet={ad:new TextDecoder().decode(ikili(m[1])),tuz:m[2],iv:m[3],veri:m[4]};if(!kasa())try{localStorage.setItem(KASA,JSON.stringify(davet))}catch{}}
+async function davetYap(ad,sifre){const p=await paketle(ad,sifre);return location.origin+location.pathname+'#davet='+[onalti(new TextEncoder().encode(p.ad)),p.tuz,p.iv,p.veri,'k'].join('.')}
+async function kilidiAc(k,ad,sifre){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ikili(k.iv)},await turet(ad,sifre,ikili(k.tuz)),ikili(k.veri)))}
+function oturum(){try{sessionStorage.setItem(YER,anahtar)}catch{}}
+function oturumSil(){anahtar='';try{sessionStorage.removeItem(YER);localStorage.removeItem(YER)}catch{}}
+const giris=(id,tur,tamam,deger)=>h('input',{type:tur,id,autocomplete:tamam,value:deger||'',required:true,autocapitalize:'none',spellcheck:false});
+const satir=(et,g,not)=>h('div',{class:'alan'},h('label',{for:g.id},et),g,not&&h('p',{class:'not'},not));
+function uyariKutusu(hata){const m=h('div',{role:'alert'});m.de=x=>m.replaceChildren(h('div',{class:'uyari kotu'},h('p',{},x)));if(hata)m.de(hata);return m}
+const KISA='Şifre en az 5 karakter olsun.';
+function girisEkrani(hata){const k=davet||kasa();if(!k)return kurulum(hata);$('#ust-sag').hidden=true;$('#cubuk').hidden=true;
+ const a=giris('kullanici','text','username',k.ad),s=giris('sifre','password','current-password'),m=uyariKutusu(hata),b=h('button',{class:'btn',type:'submit'},'Giriş yap');
  ANA.replaceChildren(h('h1',{},'Giriş'),
-  h('form',{class:'kutu',async onsubmit(e){e.preventDefault();anahtar=g.value.trim();if(!anahtar)return;b.disabled=true;b.textContent='Kontrol ediliyor…';
-   try{await dene();try{sessionStorage.setItem(YER,anahtar);if(hat.checked)localStorage.setItem(YER,anahtar)}catch{}await basla()}
-   catch(x){anahtar='';say(x.durum===401?'Bu anahtar geçersiz. Kopyalarken eksik kalmış olabilir.':x.durum===403||x.durum===404?'Anahtarın bu siteye izni yok. Aşağıdaki 3. adımda "'+ad+'" deposunu seçip yeni anahtar oluşturun.':hataYazi(x))}
-   b.disabled=false;b.textContent='Giriş yap'}},
-   h('input',{type:'text',name:'kullanici',autocomplete:'username',value:'keskiner-panel',hidden:true}),
-   h('div',{class:'alan'},h('label',{for:'sifre'},'Giriş anahtarı'),g),h('div',{class:'alan'},h('label',{class:'anahtar'},hat,'Bu cihazda açık kalsın')),b,m),
-  h('section',{class:'kutu'},h('h2',{},'Anahtarınız yok mu?'),h('p',{class:'acikla'},'Şifre gibidir, kimseyle paylaşmayın. Süresi dolunca aynı yoldan yenisini alırsınız.'),
+  h('form',{class:'kutu',async onsubmit(e){e.preventDefault();b.disabled=true;b.textContent='Kontrol ediliyor…';
+   try{anahtar=await kilidiAc(k,a.value,s.value)}catch{anahtar=''}
+   if(!anahtar){m.de('Kullanıcı adı ya da şifre yanlış.');s.value='';s.focus()}
+   else try{await dene();try{localStorage.setItem(KASA,JSON.stringify(k));localStorage.removeItem(YER)}catch{}davet=null;oturum();await basla();return}
+    catch(x){oturumSil();if(x.durum===401||x.durum===403||x.durum===404){davet=null;return kurulum('GitHub anahtarınızın süresi dolmuş ya da izni kaldırılmış. Yeni bir giriş linki açın ya da yeni anahtar yapıştırın.',a.value,s.value)}m.de(hataYazi(x))}
+   b.disabled=false;b.textContent='Giriş yap'}},satir('Kullanıcı adı',a),satir('Şifre',s),b,m),
+  h('p',{class:'alt'},h('button',{type:'button',class:'sade',onclick(){if(!confirm('Bu cihazdaki giriş bilgisi silinsin mi? Yeniden girmek için giriş linki ya da GitHub anahtarı gerekir. Siteniz değişmez.'))return;davet=null;try{localStorage.removeItem(KASA)}catch{}kurulum()}},'Şifremi unuttum')))}
+function kurulum(hata,ad0,sifre0){$('#ust-sag').hidden=true;$('#cubuk').hidden=true;
+ const [sahip,ad]=DEPO.split('/'),link='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Keskiner yonetim paneli',description:'Web sitesi yonetim paneli',target_name:sahip,expires_in:'365',contents:'write'}),k=kasa();
+ const g=giris('anahtar','password','off'),a=giris('kullanici','text','username',ad0||(k?k.ad:'admin')),s=giris('sifre','text','new-password',sifre0||(k?'':'admin')),m=uyariKutusu(hata),b=h('button',{class:'btn',type:'submit'},'Kaydet ve gir');
+ ANA.replaceChildren(h('h1',{},'Bu cihazı tanıtın'),h('p',{},'Her cihazda bir kez yapılır. Sonraki girişlerde yalnızca kullanıcı adı ve şifre sorulur. Size giriş linki gönderildiyse bu sayfaya gerek yok, linki açın.'),
+  h('form',{class:'kutu',async onsubmit(e){e.preventDefault();if(s.value.length<5)return m.de(KISA);anahtar=g.value.trim();if(!anahtar)return;b.disabled=true;b.textContent='Kontrol ediliyor…';
+   try{await dene();try{await kilitle(a.value,s.value)}catch{oturum()}await basla();return}
+   catch(x){oturumSil();m.de(x.durum===401?'Bu anahtar geçersiz. Kopyalarken eksik kalmış olabilir.':x.durum===403||x.durum===404?'Anahtarın bu siteye izni yok. Aşağıdaki 3. adımda "'+ad+'" deposunu seçip yeni anahtar oluşturun.':hataYazi(x))}
+   b.disabled=false;b.textContent='Kaydet ve gir'}},
+   satir('GitHub anahtarı',g,'github_pat_ ile başlayan kod. Nasıl alınacağı aşağıda yazıyor.'),satir('Kullanıcı adı',a),satir('Şifre',s,'İkisini de istediğiniz gibi değiştirebilirsiniz.'),b,m),
+  h('section',{class:'kutu'},h('h2',{},'GitHub anahtarı nasıl alınır?'),h('p',{class:'acikla'},'Siteyi değiştirme yetkisi verir, kimseyle paylaşmayın.'),
    h('ol',{class:'adim'},h('li',{},'GitHub’ın anahtar sayfasını açın. Alanlar hazır dolu gelir.',h('br'),h('a',{class:'btn',href:link,target:'_blank',rel:'noopener'},'Anahtar sayfasını aç')),
     h('li',{},h('b',{},'Expiration'),' (Son kullanma) bölümündeki tarihe bakın. Daha uzun süre için ',h('b',{},'Custom'),' (Özel) seçip bir yıl sonrasını işaretleyin.'),
     h('li',{},h('b',{},'Repository access'),' (Depo erişimi) bölümünde ',h('b',{},'Only select repositories'),' seçeneğini işaretleyin, listeden ',h('b',{},ad),' deposunu seçin.'),
     h('li',{},'En alttaki yeşil ',h('b',{},'Generate token'),' (Belirteç oluştur) düğmesine basıp onaylayın.'),
     h('li',{},'Çıkan ',h('b',{},'github_pat_'),' ile başlayan kodu hemen kopyalayıp yukarıya yapıştırın. GitHub bu kodu yalnızca bir kez gösterir.')),
    h('p',{},'Kodu kopyalayamadıysanız GitHub’da anahtarınızı açıp ',h('b',{},'Regenerate token'),' (Belirteci yeniden oluştur) düğmesine basın, yeni kod çıkar.')))}
+function girisBilgileri(){const k=kasa(),a=giris('kullanici','text','username',k?k.ad:'admin'),s=giris('sifre','text','new-password'),m=uyariKutusu(),b=h('button',{class:'btn',type:'submit'},'Kaydet');
+ const a2=giris('davet-ad','text','off','admin'),s2=giris('davet-sifre','text','off','admin'),m2=uyariKutusu(),b2=h('button',{class:'btn',type:'submit'},'Giriş linki oluştur'),son=h('div',{role:'status'});
+ ANA.replaceChildren(h('a',{class:'geri',href:'#'},'← Panele dön'),h('h1',{},'Giriş ve erişim'),
+  h('form',{class:'kutu',async onsubmit(e){e.preventDefault();if(s.value.length<5)return m.de(KISA);b.disabled=true;
+   try{await kilitle(a.value,s.value);m.replaceChildren();s.value='';bildir('Yeni giriş bilgileriniz kaydedildi.')}catch{m.de('Kaydedilemedi. Tarayıcınız bu sitede kayıt tutmaya izin vermiyor.')}b.disabled=false}},
+   h('h2',{},'Kullanıcı adınızı ve şifrenizi değiştirin'),h('p',{class:'acikla'},'Yalnızca bu cihazdaki giriş değişir.'),satir('Kullanıcı adı',a),satir('Yeni şifre',s),b,m),
+  h('form',{class:'kutu',async onsubmit(e){e.preventDefault();if(s2.value.length<5)return m2.de(KISA);b2.disabled=true;
+   try{const l=await davetYap(a2.value,s2.value),g=h('input',{type:'text',id:'davet-link',value:l,readOnly:true,onfocus(){this.select()}});m2.replaceChildren();
+    son.replaceChildren(h('div',{class:'davet'},satir('Giriş linki',g,'Bu linki, kullanıcı adını ve şifreyi ona gönderin. Aynı linki telefonunda ve bilgisayarında açabilir.'),
+     h('button',{type:'button',class:'sade',async onclick(){try{await navigator.clipboard.writeText(l);bildir('Link kopyalandı.')}catch{g.focus();bildir('Linki elle kopyalayın.')}}},'Linki kopyala'),
+     navigator.share&&h('button',{type:'button',class:'sade',onclick(){navigator.share({url:l}).catch(()=>{})}},'Paylaş')))}
+   catch{m2.de('Link oluşturulamadı. Sayfayı yenileyip tekrar deneyin.')}b2.disabled=false}},
+   h('h2',{},'Başka birine panel erişimi verin'),h('p',{class:'acikla'},'Linki açan kişi bu bilgilerle girer, GitHub hesabı gerekmez. Şifresini sonra kendisi değiştirebilir.'),satir('Kullanıcı adı',a2),satir('Şifre',s2),b2,m2,son,
+   h('p',{class:'alt'},'Linki alan kişi siteyi değiştirebilir, yalnızca güvendiğiniz kişiye gönderin. Erişimi kapatmak için GitHub’daki anahtarı silin.')))}
 /* Yazma izni, siteyi değiştirmeyen boş bir nesneyle sınanır */
 async function dene(){const r=await api('');dal=r.default_branch;await api('/git/blobs',{content:'panel',encoding:'utf-8'})}
 async function basla(){ANA.replaceChildren(h('p',{class:'bekle'},'Yükleniyor…'));await yukle();$('#ust-sag').hidden=false;
  const t=await taslak('oku');if(t&&t.V&&DOSYA.every(d=>t.V[d])){const y0=t.V.yayin;V=t.V;V.yayin=JSON.parse(ILK.yayin);if(degisen().length){SHA=t.SHA;YENI=t.YENI||{};for(const p in YENI)YENI[p].url=URL.createObjectURL(YENI[p].blob);bildir('Yayınlanmamış değişiklikleriniz geri yüklendi.')}}
  degisti();ciz()}
-$('#cikis').addEventListener('click',()=>{if(degisen().length&&!confirm('Yayınlanmamış değişiklikler bu cihazda saklanır. Çıkılsın mı?'))return;try{localStorage.removeItem(YER);sessionStorage.removeItem(YER)}catch{}anahtar='';location.hash='';girisEkrani()});
+$('#cikis').addEventListener('click',()=>{if(degisen().length&&!confirm('Yayınlanmamış değişiklikler bu cihazda saklanır. Çıkılsın mı?'))return;oturumSil();location.hash='';girisEkrani()});
 
 /* ---------- ekranlar ---------- */
 function ciz(){if(!anahtar)return;const id=location.hash.slice(1),b=B.find(x=>x.id===id);
- if(id==='gecmis')return gecmis();
- if(!b){ANA.replaceChildren(h('h1',{},'Neyi değiştirmek istersiniz?'),h('nav',{class:'karolar'},B.map(x=>h('a',{href:'#'+x.id},h('b',{},x.ad),h('span',{},x.not))),h('a',{href:'#gecmis'},h('b',{},'Geçmiş'),h('span',{},'Eski bir hale geri dönün'))),
+ if(id==='gecmis')return gecmis();if(id==='giris')return girisBilgileri();
+ if(!b){ANA.replaceChildren(h('h1',{},'Neyi değiştirmek istersiniz?'),h('nav',{class:'karolar'},B.map(x=>h('a',{href:'#'+x.id},h('b',{},x.ad),h('span',{},x.not))),h('a',{href:'#gecmis'},h('b',{},'Geçmiş'),h('span',{},'Eski bir hale geri dönün')),h('a',{href:'#giris'},h('b',{},'Giriş ve erişim'),h('span',{},'Şifre değiştirin, başka birine giriş verin'))),
   h('section',{class:'uyari'},h('p',{},'Değişiklikler siz ',h('b',{},'Yayınla'),' düğmesine basana kadar sitede görünmez.')));return}
  ANA.replaceChildren(h('a',{class:'geri',href:'#'},'← Panele dön'),h('h1',{},b.ad),...b.k.map(kutu))}
 function kutu(x){const o=x.ic?V[x.d][x.ic]:V[x.d],s=h('section',{class:'kutu'},h('h2',{},x.h),h('p',{class:'acikla'},x.n||''));if(!x.n)s.lastChild.remove(),s.firstChild.style.marginBottom='16px';
@@ -176,8 +220,13 @@ async function gecmis(){ANA.replaceChildren(h('a',{class:'geri',href:'#'},'← P
  try{const l=await api('/commits?sha='+encodeURIComponent(dal)+'&path=_data&per_page=30');if(location.hash!=='#gecmis')return;const t=new Intl.DateTimeFormat('tr',{dateStyle:'long',timeStyle:'short'});
   $('.bekle').replaceWith(h('section',{class:'kutu'},l.map((c,i)=>h('div',{class:'gec'},h('p',{},c.commit.message.split('\n')[0].replace(/^Panel: /,''),h('small',{},t.format(new Date(c.commit.committer.date)))),i?h('button',{type:'button',class:'sade',async onclick(){if(degisen().length&&!confirm('Yayınlanmamış değişiklikler silinsin mi?'))return;this.disabled=true;try{const r=await veriOku(await agacOku(c.sha));for(const d of DOSYA)if(d!=='yayin'&&r.o[d])V[d]=r.o[d];degisti();bildir(degisen().length?'Eski hal açıldı. Sitede görünmesi için Yayınla’ya basın.':'Bu hal şu ankiyle aynı.')}catch(e){bildir(hataYazi(e))}this.disabled=false}},'Bu hale dön'):h('span',{},'Şu anki hal')))))}
  catch(e){const b=$('.bekle');if(b)b.replaceWith(h('div',{class:'uyari kotu'},h('p',{},hataYazi(e))))}}
-addEventListener('hashchange',()=>{ciz();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#davet='))return location.reload();ciz();scrollTo(0,0)});
 addEventListener('beforeunload',e=>{if(mesgul)e.preventDefault()});
-(async()=>{try{anahtar=sessionStorage.getItem(YER)||localStorage.getItem(YER)||''}catch{}
- if(!anahtar)return girisEkrani();
- try{dal=(await api('')).default_branch;await basla()}catch(e){if(e.durum===401){try{localStorage.removeItem(YER);sessionStorage.removeItem(YER)}catch{}anahtar='';girisEkrani('Giriş anahtarınızın süresi dolmuş. Yeni bir anahtar oluşturun.')}else ANA.replaceChildren(h('div',{class:'uyari kotu'},h('p',{},hataYazi(e)),h('button',{type:'button',class:'sade',onclick:()=>location.reload()},'Tekrar dene')))}})();
+(async()=>{const dh=davetOku();if(davet)return girisEkrani();
+ try{anahtar=sessionStorage.getItem(YER)||localStorage.getItem(YER)||''}catch{}
+ if(!anahtar)return girisEkrani(dh);
+ try{dal=(await api('')).default_branch;
+  /* Eski usul açık duran anahtarı kilitle */
+  if(!kasa())try{await kilitle('admin','admin');setTimeout(()=>bildir('Bu cihazda girişiniz artık: admin / admin'),600)}catch{}
+  await basla()}
+ catch(e){if(e.durum===401){oturumSil();kurulum('GitHub anahtarınızın süresi dolmuş. Yeni bir anahtar yapıştırın.')}else ANA.replaceChildren(h('div',{class:'uyari kotu'},h('p',{},hataYazi(e)),h('button',{type:'button',class:'sade',onclick:()=>location.reload()},'Tekrar dene')))}})();

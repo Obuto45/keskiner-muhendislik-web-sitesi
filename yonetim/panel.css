@@ -30,6 +30,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--or2);outline:3px soli
 .ekle{margin-top:14px}.renk{display:flex;gap:14px;align-items:center}.renk input[type=color]{width:74px;height:50px;padding:3px;border:1.5px solid #9aa19f;border-radius:4px;background:#fff}
 .onizle{display:flex;flex-wrap:wrap;margin-top:6px;border-radius:4px;overflow:hidden}.onizle span{flex:1 1 120px;padding:20px 16px;color:#fff;font-weight:600}
 .uyari{border-left:4px solid var(--or);background:#fdf1e8;padding:14px 18px;margin-top:18px}.uyari.kotu{border-color:var(--kir);background:#fbecea}.uyari.iyi{border-color:var(--yes);background:#e8f4f0}.uyari p:last-child{margin:0}.uyari ul{margin:6px 0 0;padding-left:20px}
+.alt{margin-top:18px;color:var(--mut)}.kutu>.alt{margin-bottom:0;font-size:.96rem}.davet{margin-top:22px;padding-top:20px;border-top:1px solid var(--hat)}.davet .sade{margin:0 8px 8px 0}
 .adim{padding-left:24px;margin:0 0 20px}.adim li{padding:0 0 14px 6px}.adim .btn{margin:10px 0 2px}
 #cubuk{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:3px solid var(--or);box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
 #cubuk p{margin:0;font-weight:500;line-height:1.35;flex:1 1 220px}#cubuk>div{display:flex;gap:8px}
