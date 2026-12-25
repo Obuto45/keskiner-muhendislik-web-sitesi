@@ -19,7 +19,7 @@ sayfa: anasayfa
  {% include hizmet-izgara.html %}
 </section>
 {% if a.kurumsal_goster %}<section class="acik band"><div class="in iki ters">
- <div class="egik gel"><img src="{{ kok }}{{ a.kurumsal_foto | escape }}" alt="{{ g.firma | escape }} imalatı" loading="lazy"></div>
+ <div class="egik gel"><img src="{{ kok }}{{ a.kurumsal_foto | escape }}" alt="" loading="lazy"></div>
  <div class="gel"><h2>{{ a.kurumsal_baslik | escape }}</h2><p class="buyuk">{{ a.kurumsal_metin | escape | newline_to_br }}</p><a class="btn" href="{{ kok }}kurumsal/">Firmamızı tanıyın</a></div>
 </div></section>{% endif %}
 {% if a.proje_goster %}<section class="koyu band"><div class="in">

@@ -224,7 +224,7 @@ dialog#dlg::backdrop{background:rgba(24,28,27,.86)}
  .hizmetler{gap:26px 16px}.hizmetler b{font-size:1.1rem;margin-top:12px}.hizmetler .k{font-size:.92rem}
  .kart-izgara,.vitrin{gap:20px 14px}.kart figcaption{font-size:.95rem}.kart.cizim img{padding:10px}
  .logolar{grid-template-columns:1fr 1fr}.logolar li{min-height:116px;padding:22px 16px}.kay ul{gap:48px;padding-right:48px}.kay img{height:44px}
- .cagri{background:var(--or2)}.acts .btn{flex:1 1 auto}
+ .cagri{background:var(--or2)}.acts .btn{flex:1 1 auto}.hero .acts{padding-right:62px;gap:10px}.hero .acts .btn{padding-inline:15px}
  .secim,.cift{grid-template-columns:1fr}.secim span{min-height:54px}.ileri .btn{flex:1}.adimlar li{font-size:.88rem;line-height:1.3}.ozet div{grid-template-columns:1fr;gap:2px}
  footer>.in:first-child{grid-template-columns:1fr;gap:28px}
  .wa{padding:0;width:58px;height:58px;justify-content:center;right:16px;bottom:16px}.wa span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.wa svg{width:30px;height:30px}

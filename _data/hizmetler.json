@@ -4,7 +4,7 @@
     "ad": "Kalıp imalatı",
     "kisa": "Vakum, poliüretan ve serigrafi kalıpları.",
     "metin": "Buzdolabı ve soğutucu gövdeleri için vakum (termoform) ve poliüretan kalıpları, beyaz eşya parçalarının baskısı için serigrafi kalıpları imal ediyoruz.",
-    "foto": "img/cekmece-serigrafi.webp",
+    "foto": "img/stok-kalip.webp",
     "maddeler": [
       "Vakum ve termoform kalıpları",
       "Poliüretan kalıpları",
@@ -53,7 +53,7 @@
     "ad": "Konveyör imalatı ve revizyonu",
     "kisa": "Rulolu ve bantlı konveyör, hat yenileme.",
     "metin": "Sıfırdan rulolu ve bantlı konveyör imal ediyor, mevcut hatların bakımını, bant revizyonunu ve yenilemesini yapıyoruz.",
-    "foto": "img/konveyor-kaynak.webp",
+    "foto": "img/stok-konveyor.webp",
     "maddeler": [
       "Rulolu konveyör",
       "Bantlı konveyör",
@@ -93,7 +93,7 @@
     "ad": "Gıda ve içecek sektörü",
     "kisa": "Dolum hattı yedek parçaları ve format takımları.",
     "metin": "Dolum hatlarının yedek parçalarını, format takımlarını ve aparatlarını imal ediyoruz. Motor bakımı, bant ve konveyör revizyonu ile yerinde müdahale de bu işin parçası.",
-    "foto": "img/dolum-catali.webp",
+    "foto": "img/stok-gida.webp",
     "maddeler": [
       "Yıldız format takımları ve helezonlar",
       "Dolum çubukları ve çatalları",
@@ -188,7 +188,7 @@
     "ad": "Kaldırma ekipmanları",
     "kisa": "Forklift ve transpalet için kanca, bom, ataşman.",
     "metin": "Forklift ve transpaletler için kanca, bom ve ataşman imal ediyoruz.",
-    "foto": "img/bicak-kancasi.webp",
+    "foto": "img/stok-kaldirma.webp",
     "maddeler": [
       "Forklift bıçak kancası",
       "Transpalet üstü vinç",
@@ -228,7 +228,7 @@
     "ad": "Taşıma araçları",
     "kisa": "Kanban, mil, hurda ve palet taşıma arabaları.",
     "metin": "Parçanıza ve hattınıza göre araba, raf ve tezgâh imal ediyoruz.",
-    "foto": "img/kanban-araba.webp",
+    "foto": "img/stok-tasima.webp",
     "maddeler": [
       "Çekicili kanban taşıma arabaları",
       "Mil ve uzun parça taşıma arabaları",
@@ -283,7 +283,7 @@
     "ad": "Aparat ve özel imalat",
     "kisa": "Projeye özel aparat, yedek parça ve makine.",
     "metin": "Standart ürünle çözülmeyen ihtiyaçlar için projeye özel aparat, yedek parça ve makine imal ediyoruz.",
-    "foto": "img/hidrolik-gerdirme.webp",
+    "foto": "img/stok-yedek-parca.webp",
     "maddeler": [
       "Sıkma, gerdirme ve hizalama aparatları",
       "Yedek parça imalatı",
@@ -338,7 +338,7 @@
     "ad": "Paslanmaz, kaynak ve CNC",
     "kisa": "Kaynaklı şase, platform, CNC işleme.",
     "metin": "Malzeme temininden lazer ve plazma kesime, kaynaktan boya ve CNC işlemeye kadar işi tek elden tamamlıyoruz.",
-    "foto": "img/paslanmaz-araba.webp",
+    "foto": "img/stok-kaynak.webp",
     "maddeler": [
       "Paslanmaz ve kaynak işleri",
       "Platform ve şase imalatı",
@@ -379,7 +379,7 @@
     "ad": "Bakım ve yerinde müdahale",
     "kisa": "Bakım, onarım, tadilat ve motor bakımı.",
     "metin": "2012’de bakım, onarım ve tadilatla başladığımız bu işi bugün de sahada, hattınızın başında sürdürüyoruz.",
-    "foto": "img/motor-bakim.webp",
+    "foto": "img/stok-bakim.webp",
     "maddeler": [
       "Bakım, onarım ve tadilat",
       "Yerinde müdahale",

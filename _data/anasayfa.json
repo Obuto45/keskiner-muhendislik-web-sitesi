@@ -5,16 +5,16 @@
   "dugme2": "Projelerimiz",
   "slaytlar": [
     {
-      "foto": "img/acilis-konveyor.webp",
-      "ad": "Konveyör imalatı"
+      "foto": "img/stok-cnc.webp",
+      "ad": "CNC işleme"
     },
     {
-      "foto": "img/acilis-yedek-parca.webp",
-      "ad": "Yedek parça imalatı"
+      "foto": "img/stok-kaynak-kivilcim.webp",
+      "ad": "Kaynaklı imalat"
     },
     {
-      "foto": "img/acilis-gerdirme.webp",
-      "ad": "Hidrolik saplama gerdirme aparatı"
+      "foto": "img/stok-dolum-hatti.webp",
+      "ad": "Dolum hattı"
     }
   ],
   "sayilar_goster": true,
@@ -41,7 +41,7 @@
   "kurumsal_goster": true,
   "kurumsal_baslik": "Üretiminizin güvenilir çözüm ortağı",
   "kurumsal_metin": "Yalnızca belirli projelerde değil, teknik, üretim ve imalat ihtiyaçlarınızın tamamında güvenilir çözüm ortağınız olmayı hedefliyoruz.",
-  "kurumsal_foto": "img/acilis-kanban.webp",
+  "kurumsal_foto": "img/stok-cnc-sogutma.webp",
   "proje_goster": true,
   "proje_baslik": "Projelerimizden",
   "referans_goster": true,
