@@ -216,11 +216,16 @@
         "ad": "Şişe tutucu pnömatik çene",
         "foto": "img/pnomatik-cene.webp",
         "cizim": true
+      },
+      {
+        "ad": "Blower pano ve fırın ısıtıcısı soğutma radyatörü imalatı",
+        "foto": "img/yukleme/ekran-alintisi212121-my42tkxb.webp",
+        "cizim": false
       }
     ],
     "arama_baslik": "Dolum Hattı Yedek Parça ve Format Takımı",
     "arama_aciklama": "Dolum hatları için yıldız format takımı, helezon, dolum çubuğu, dolum çatalı ve şişe aparatı imalatı. Motor bakımı, konveyör revizyonu, yerinde müdahale.",
-    "detay_baslik": "Format takımı ve aşınan parçalar",
+    "detay_baslik": "Soğutma radyatörü",
     "detay": "Dolum hattında şişenin ölçüsü değişince yıldızların ve helezonların da değişmesi gerekir. Format takımı denen bu parçalar şişeyi doğru aralıkla ilerletir ve doğru yerde konumlandırır.\n\nDolum çubuğu, dolum çatalı, şişe tutucu pnömatik çene, ağızlama ve kapama aparatı gibi çalıştıkça aşınan parçaları imal ediyoruz.\n\nDaha büyük parçalar da yapıyoruz. PET şişirme istasyonunun taşıyıcı ana gövdesi için önce tahta model hazırlandı, dökümden sonra yüzeyler CNC ile işlendi.",
     "sorular": [
       {
